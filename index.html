@@ -1,1213 +1,1879 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>AI Bots Turnkey — Goldenium 🤖 Business Automation with AI</title>
-<meta name="description" content="Implement smart AI bots in your business in 1 day. Telegram bots, voice assistants, integrations. Save up to 3 employees!" />
-<meta property="og:title" content="AI Bots Turnkey — Goldenium 🤖 Business Automation" />
-<meta property="og:description" content="Telegram bots with AI, voice assistants, integrations. Replacement of 1-3 employees with AI systems" />
-<meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/616/616408.png" />
-<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/616/616408.png" />
-<style>
-  :root{
-    --bg:#ffffff;--card:#f8fafc;--muted:#64748b;--accent:#1e40af;--glass:rgba(241,245,249,0.8);
-    --success:#059669;--error:#dc2626;--gradient:linear-gradient(135deg,#1e40af,#3730a3);
-    --border:#e2e8f0;--text-primary:#1e293b;--text-secondary:#475569
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{margin:0;font-family:Inter, system-ui, -apple-system, sans-serif;background:var(--bg);color:var(--text-primary);-webkit-font-smoothing:antialiased;line-height:1.6}
-  .wrap{max-width:1200px;margin:0 auto;padding:28px}
-  
-  /* Header */
-  header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:36px 0;border-bottom:1px solid var(--border)}
-  .brand{display:flex;align-items:center;gap:14px}
-  .logo{width:56px;height:56px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(30,64,175,0.15)}
-  h1{margin:0;font-size:20px;color:var(--text-primary);font-weight:600}
-  .langs{display:flex;gap:8px;align-items:center}
-  .langbtn{background:var(--card);border:1px solid var(--border);padding:8px 12px;border-radius:8px;color:var(--text-secondary);cursor:pointer;transition:all 0.2s;font-size:13px;font-weight:500}
-  .langbtn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .settings{position:fixed;right:18px;top:18px;background:var(--card);color:var(--text-secondary);border:1px solid var(--border);padding:10px;border-radius:8px;cursor:pointer;z-index:1000;font-weight:500}
-  
-  /* Hero Section */
-  .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:start;padding:42px 0}
-  .card{background:var(--card);border-radius:16px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,0.05);border:1px solid var(--border)}
-  h2{color:var(--text-primary);margin:0 0 16px;font-size:32px;font-weight:700;line-height:1.2}
-  .lead{color:var(--text-secondary);margin:0 0 24px;font-size:18px;line-height:1.6}
-  .badge{display:inline-block;background:var(--gradient);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:20px}
-  
-  /* Stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:32px 0}
-  .stat{text-align:center;padding:20px}
-  .stat-number{font-size:36px;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;line-height:1}
-  .stat-label{font-size:14px;color:var(--text-secondary);font-weight:500}
-  
-  /* CTA Button */
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--gradient);color:#fff;padding:16px 28px;border-radius:12px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all 0.3s;font-size:16px;box-shadow:0 2px 8px rgba(30,64,175,0.2)}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,64,175,0.25)}
-  .btn-lg{font-size:17px;padding:18px 32px}
-  .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent);box-shadow:none}
-  .btn-outline:hover{background:var(--accent);color:#fff}
-  
-  /* Form */
-  form .row{display:flex;gap:12px;margin-bottom:12px}
-  input, select, textarea{width:100%;padding:14px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text-primary);font-family:inherit;font-size:15px;transition:all 0.2s}
-  input:focus, select:focus, textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,64,175,0.1)}
-  textarea{min-height:100px;resize:vertical}
-  
-  /* Features */
-  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:32px}
-  .feature{background:#fff;padding:24px;border-radius:12px;color:var(--text-primary);transition:all 0.3s;border:1px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,0.03)}
-  .feature:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-  .feature strong{display:block;margin-bottom:12px;color:var(--text-primary);font-size:16px;font-weight:600}
-  
-  /* Demo Phone */
-  .mock-phone{width:100%;height:620px;border-radius:16px;background:#fff;padding:20px;overflow:hidden;position:relative;border:1px solid var(--border);box-shadow:0 4px 12px rgba(0,0,0,0.05)}
-  .chat .bubble{max-width:78%;padding:12px 16px;border-radius:16px;margin:12px 0;display:inline-block;font-size:14px;line-height:1.4}
-  .bot{background:#f1f5f9;color:var(--text-primary);border:1px solid var(--border)}
-  .client{background:var(--gradient);color:#fff;margin-left:auto}
-  
-  /* Sections */
-  .section{margin:80px 0}
-  .section-title{text-align:center;margin-bottom:48px;color:var(--text-primary)}
-  .section-title h2{font-size:36px;margin-bottom:16px;font-weight:700}
-  .section-title p{color:var(--text-secondary);max-width:600px;margin:0 auto;font-size:18px}
-  
-  /* Process */
-  .process{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:40px}
-  .process-step{text-align:center;padding:24px}
-  .step-number{width:56px;height:56px;border-radius:50%;background:var(--gradient);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 20px;font-size:18px}
-  
-  /* Testimonials */
-  .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-  .testimonial{background:#fff;padding:28px;border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,0.04)}
-  .testimonial-text{font-style:italic;margin-bottom:20px;color:var(--text-secondary);line-height:1.6}
-  .testimonial-author{display:flex;align-items:center;gap:12px}
-  .author-avatar{width:44px;height:44px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff}
-  
-  /* FAQ */
-  .faq{max-width:800px;margin:0 auto}
-  .faq-item{margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:20px}
-  .faq-question{font-weight:600;color:var(--text-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:16px;padding:8px 0}
-  .faq-answer{margin-top:12px;color:var(--text-secondary);display:none;line-height:1.6}
-  
-  /* Industries Grid */
-  .industries{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
-  .industry{background:#fff;padding:20px;border-radius:12px;text-align:center;border:1px solid var(--border);transition:all 0.3s;box-shadow:0 1px 3px rgba(0,0,0,0.03)}
-  .industry:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-  
-  /* Benefits */
-  .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px}
-  .benefit{background:#fff;padding:24px;border-radius:12px;border-left:4px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,0.04)}
-  .benefit-icon{font-size:28px;margin-bottom:16px}
-  
-  /* Bot Examples */
-  .bot-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
-  .bot-example{background:#fff;padding:24px;border-radius:12px;text-align:center;border:1px solid var(--border);transition:all 0.3s;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.03)}
-  .bot-example:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-  
-  /* Footer */
-  footer{padding:60px 0 40px;color:var(--text-secondary);text-align:center;border-top:1px solid var(--border);margin-top:60px}
-  .footer-links{display:flex;justify-content:center;gap:24px;margin:24px 0}
-  .footer-links a{color:var(--accent);text-decoration:none;font-weight:500}
-  
-  /* Floating CTA */
-  .floating{position:fixed;right:24px;bottom:24px;background:var(--accent);color:#fff;padding:16px 24px;border-radius:50px;box-shadow:0 8px 24px rgba(30,64,175,0.3);text-decoration:none;display:flex;align-items:center;gap:10px;z-index:1000;font-weight:600;font-size:15px}
-  
-  /* Utility */
-  .small{font-size:14px;color:var(--text-secondary);line-height:1.5}
-  .success{color:var(--success);font-weight:600}
-  .error{color:var(--error)}
-  .text-center{text-align:center}
-  .mb-20{margin-bottom:20px}
-  .mt-30{margin-top:30px}
-  
-  /* Contact Buttons */
-  .contact-buttons{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-  .contact-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:10px;font-weight:600;text-decoration:none;transition:all 0.3s;font-size:15px;flex:1;min-width:140px;justify-content:center}
-  .whatsapp-btn{background:#25D366;color:#fff;box-shadow:0 2px 8px rgba(37,211,102,0.3)}
-  .whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,211,102,0.4);background:#20BD5C}
-  .telegram-btn{background:#0088cc;color:#fff;box-shadow:0 2px 8px rgba(0,136,204,0.3)}
-  .telegram-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,136,204,0.4);background:#0077B5}
-  
-  /* Animations */
-  .fade{animation:fade .6s ease both}
-  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  
-  /* Responsive */
-  @media(max-width:920px){
-    .hero{grid-template-columns:1fr;padding:32px 0}
-    .mock-phone{height:400px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .process{grid-template-columns:1fr}
-    .industries{grid-template-columns:repeat(2,1fr)}
-    .bot-examples{grid-template-columns:repeat(2,1fr)}
-    .section{margin:60px 0}
-    .section-title h2{font-size:28px}
-  }
-  
-  @media(max-width:640px){
-    .stats{grid-template-columns:1fr}
-    .industries{grid-template-columns:1fr}
-    .bot-examples{grid-template-columns:1fr}
-    .features{grid-template-columns:1fr}
-    .benefits{grid-template-columns:1fr}
-    .testimonials{grid-template-columns:1fr}
-    .contact-buttons{flex-direction:column}
-    .contact-btn{min-width:100%}
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldenium AI — Интеллектуальные решения для бизнеса</title>
+    <meta name="description" content="AI Боты для автоматизации бизнеса. Интеллектуальные решения нового поколения.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff00e5;
+            --neon-purple: #b000ff;
+            --neon-blue: #4040ff;
+            --neon-green: #00ff88;
+            --neon-yellow: #ffe600;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(15, 15, 25, 0.8);
+            --text-primary: #e0e0ff;
+            --text-secondary: #8888aa;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-cyan);
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* ===== CANVAS BACKGROUND ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.6rem 2rem;
+            background: rgba(10, 10, 15, 0.95);
+            border-bottom-color: rgba(0, 240, 255, 0.15);
+            box-shadow: 0 2px 30px rgba(0, 240, 255, 0.05);
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            text-shadow: none;
+            position: relative;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            box-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-magenta);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-logo:hover::after {
+            opacity: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 8px var(--neon-cyan), 0 0 16px var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease 0.2s forwards;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(0, 240, 255, 0.05);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-magenta) 50%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        .hero h1 .neon-glow {
+            text-shadow:
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-cyan),
+                0 0 80px rgba(0, 240, 255, 0.3);
+            color: #fff;
+            -webkit-text-fill-color: unset;
+        }
+
+        .hero-description {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease 0.6s forwards;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeSlideUp 0.8s ease 0.8s forwards;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            color: #000;
+            border: none;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(0, 240, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.2), 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--neon-magenta);
+            border: 1px solid var(--neon-magenta);
+            box-shadow: 0 0 15px rgba(255, 0, 229, 0.15), inset 0 0 15px rgba(255, 0, 229, 0.05);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 0, 229, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(255, 0, 229, 0.3), inset 0 0 25px rgba(255, 0, 229, 0.1), 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FLOATING GEOMETRIC SHAPES ===== */
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border: 1px solid;
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            border-color: var(--neon-cyan);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            border-color: var(--neon-magenta);
+            border-radius: 50%;
+            top: 60%;
+            right: 10%;
+            animation-delay: -5s;
+            animation-duration: 15s;
+            box-shadow: 0 0 30px rgba(255, 0, 229, 0.1);
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            border-color: var(--neon-purple);
+            top: 30%;
+            right: 20%;
+            animation-delay: -10s;
+            animation-duration: 25s;
+            transform: rotate(45deg);
+            box-shadow: 0 0 30px rgba(176, 0, 255, 0.1);
+        }
+
+        .shape-4 {
+            width: 250px;
+            height: 250px;
+            border-color: var(--neon-green);
+            border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            bottom: 10%;
+            left: 15%;
+            animation-delay: -7s;
+            animation-duration: 22s;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+        }
+
+        /* ===== SECTIONS GENERAL ===== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title .highlight {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            margin: 0 auto;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-magenta);
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.03), rgba(255, 0, 229, 0.03));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-icon.cyan {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .feature-icon.magenta {
+            background: rgba(255, 0, 229, 0.1);
+            border: 1px solid rgba(255, 0, 229, 0.2);
+            box-shadow: 0 0 20px rgba(255, 0, 229, 0.1);
+        }
+
+        .feature-icon.purple {
+            background: rgba(176, 0, 255, 0.1);
+            border: 1px solid rgba(176, 0, 255, 0.2);
+            box-shadow: 0 0 20px rgba(176, 0, 255, 0.1);
+        }
+
+        .feature-icon.green {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .feature-icon.yellow {
+            background: rgba(255, 230, 0, 0.1);
+            border: 1px solid rgba(255, 230, 0, 0.2);
+            box-shadow: 0 0 20px rgba(255, 230, 0, 0.1);
+        }
+
+        .feature-icon.blue {
+            background: rgba(64, 64, 255, 0.1);
+            border: 1px solid rgba(64, 64, 255, 0.2);
+            box-shadow: 0 0 20px rgba(64, 64, 255, 0.1);
+        }
+
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.02), transparent);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-shadow: none;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ===== ABOUT / PROCESS SECTION ===== */
+        .about-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(180deg, var(--neon-cyan), var(--neon-magenta), var(--neon-purple));
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+
+        .timeline-dot {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), inset 0 0 20px rgba(0, 240, 255, 0.1);
+            color: var(--neon-cyan);
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            flex: 1;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(0, 240, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .timeline-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--neon-cyan);
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== PORTFOLIO / SHOWCASE ===== */
+        .showcase-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .showcase-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            group: true;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .showcase-visual {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .showcase-visual .gradient-bg {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .showcase-card:hover .gradient-bg {
+            transform: scale(1.1);
+        }
+
+        .showcase-visual .gradient-bg.g1 {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(176, 0, 255, 0.3));
+        }
+
+        .showcase-visual .gradient-bg.g2 {
+            background: linear-gradient(135deg, rgba(255, 0, 229, 0.3), rgba(255, 230, 0, 0.3));
+        }
+
+        .showcase-visual .gradient-bg.g3 {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 240, 255, 0.3));
+        }
+
+        .showcase-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            opacity: 0.6;
+        }
+
+        .showcase-info {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .showcase-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .tag-cyan {
+            color: var(--neon-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .tag-magenta {
+            color: var(--neon-magenta);
+            border: 1px solid rgba(255, 0, 229, 0.3);
+            background: rgba(255, 0, 229, 0.05);
+        }
+
+        .tag-green {
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .showcase-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .showcase-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== NEON DIVIDER ===== */
+        .neon-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-magenta), var(--neon-purple), transparent);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3), 0 0 20px rgba(255, 0, 229, 0.2);
+            margin: 0;
+            border: none;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, transparent, rgba(176, 0, 255, 0.02), transparent);
+        }
+
+        .testimonials-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(176, 0, 255, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2), 0 0 30px rgba(176, 0, 255, 0.05);
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #000;
+        }
+
+        .author-avatar.av1 {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+        }
+
+        .author-avatar.av2 {
+            background: linear-gradient(135deg, var(--neon-magenta), var(--neon-purple));
+        }
+
+        .author-avatar.av3 {
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+        }
+
+        .author-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-role {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 8rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.08);
+        }
+
+        .contact-item h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(0, 240, 255, 0.03);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        .footer-copy {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            width: 100%;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(-3deg);
+            }
+            75% {
+                transform: translateY(-25px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow:
+                    0 0 7px var(--neon-cyan),
+                    0 0 10px var(--neon-cyan),
+                    0 0 21px var(--neon-cyan),
+                    0 0 42px var(--neon-cyan),
+                    0 0 82px rgba(0, 240, 255, 0.3);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+
+        .neon-flicker {
+            animation: neonFlicker 3s infinite alternate;
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== CURSOR GLOW ===== */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                border-left: 1px solid var(--glass-border);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .process-timeline::before {
+                left: 20px;
+            }
+
+            .timeline-dot {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                font-size: 0.9rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-grid,
+            .showcase-grid,
+            .testimonials-slider {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+        }
+
+        /* ===== TECH GRID BACKGROUND ===== */
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, transparent 70%);
+        }
+    </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <div class="logo">AI</div>
-      <div>
-        <h1 id="companyName">Goldenium AI Solutions</h1>
-        <div class="small" id="companyTagline">Corporate Automation · AI Bots · Business Processes</div>
-      </div>
-    </div>
 
-    <div style="display:flex;align-items:center;gap:12px">
-      <div class="langs">
-        <button class="langbtn" data-lang="ru">RU</button>
-        <button class="langbtn" data-lang="en">EN</button>
-        <button class="langbtn" data-lang="es">ES</button>
-      </div>
-      <div class="settings" id="settingsBtn" title="Settings">⚙</div>
-    </div>
-  </header>
+    <!-- Background Effects -->
+    <div class="tech-grid"></div>
+    <canvas id="particles-canvas"></canvas>
+    <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div>
-      <div class="card fade">
-        <div class="badge" id="implementationBadge">🚀 IMPLEMENTATION IN 24 HOURS</div>
-        <h2 id="title">Corporate Automation with Artificial Intelligence</h2>
-        <p class="lead" id="subtitle">We implement AI solutions for business process automation. <strong>Reduce operational costs by 40%</strong> according to our clients' data</p>
-
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-number">-40%</div>
-            <div class="stat-label" id="stat1">Operational costs</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">24/7</div>
-            <div class="stat-label" id="stat2">Process automation</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">1 day</div>
-            <div class="stat-label" id="stat3">Implementation time</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">1-3</div>
-            <div class="stat-label" id="stat4">FTE savings</div>
-          </div>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">GOLDENIUM AI</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#features">Возможности</a></li>
+            <li><a href="#process">Процесс</a></li>
+            <li><a href="#showcase">Проекты</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
         </div>
+    </nav>
 
-        <form id="leadForm" class="fade">
-          <div class="row">
-            <input type="text" id="clientName" placeholder="Your name" required />
-            <input type="tel" id="clientPhone" placeholder="+1 555 000 0000" required />
-          </div>
-          <div class="row">
-            <select id="businessType">
-              <option value="production">Production</option>
-              <option value="logistics">Logistics and transport</option>
-              <option value="retail">Wholesale and retail trade</option>
-              <option value="construction">Construction and rental</option>
-              <option value="medical">Medicine and laboratories</option>
-              <option value="education">Education and consulting</option>
-              <option value="services">Services and B2B</option>
-              <option value="beauty">Beauty industry</option>
-            </select>
-          </div>
-          <textarea id="note" placeholder="Describe your automation task..."></textarea>
-          
-          <!-- Contact Buttons -->
-          <div class="contact-buttons">
-            <a href="https://wa.me/79601701988" target="_blank" class="contact-btn whatsapp-btn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893-.001-3.189-1.262-6.209-3.553-8.503"/>
-              </svg>
-              WhatsApp
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">✦ Будущее уже здесь</div>
+            <h1>
+                <span class="gradient-text">Интеллектуальные</span><br>
+                <span class="neon-glow neon-flicker">AI-решения</span><br>
+                <span>для вашего бизнеса</span>
+            </h1>
+            <p class="hero-description">
+                Автоматизируем рутинные процессы с помощью нейросетей нового поколения.
+                Чат-боты, аналитика, интеграции — всё в одном решении.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <span>Начать проект</span>
+                    <span>→</span>
+                </a>
+                <a href="#features" class="btn btn-outline">
+                    <span>Узнать больше</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="features">
+            <div class="section-header reveal">
+                <span class="section-label">Наши возможности</span>
+                <h2 class="section-title">Технологии <span class="highlight">нового поколения</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal" style="transition-delay: 0.1s">
+                    <div class="feature-icon cyan">🤖</div>
+                    <h3>AI Чат-боты</h3>
+                    <p>Умные чат-боты для Telegram, WhatsApp и веб-сайтов. Понимают естественный язык и обучаются на ваших данных.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.2s">
+                    <div class="feature-icon magenta">📊</div>
+                    <h3>Аналитика данных</h3>
+                    <p>Глубокий анализ данных с визуализацией. Прогнозирование трендов и автоматическая генерация отчётов.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.3s">
+                    <div class="feature-icon purple">⚡</div>
+                    <h3>Автоматизация</h3>
+                    <p>Полная автоматизация бизнес-процессов: от приёма заявок до обработки заказов и управления клиентами.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.4s">
+                    <div class="feature-icon green">🔗</div>
+                    <h3>Интеграции</h3>
+                    <p>Бесшовная интеграция с CRM, ERP, платёжными системами и любыми API. Единая экосистема.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.5s">
+                    <div class="feature-icon yellow">🧠</div>
+                    <h3>Machine Learning</h3>
+                    <p>Персонализированные ML-модели для вашего бизнеса. Рекомендательные системы и предиктивная аналитика.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.6s">
+                    <div class="feature-icon blue">🛡️</div>
+                    <h3>Безопасность</h3>
+                    <p>Enterprise-grade безопасность. Шифрование данных, GDPR compliance и защита от угроз в реальном времени.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item reveal-scale" style="transition-delay: 0.1s">
+                <div class="stat-number" data-target="150" data-suffix="+">0</div>
+                <div class="stat-label">Проектов</div>
+            </div>
+            <div class="stat-item reveal-scale" style="transition-delay: 0.2s">
+                <div class="stat-number" data-target="98" data-suffix="%">0</div>
+                <div class="stat-label">Довольных клиентов</div>
+            </div>
+            <div class="stat-item reveal-scale" style="transition-delay: 0.3s">
+                <div class="stat-number" data-target="24" data-suffix="/7">0</div>
+                <div class="stat-label">Поддержка</div>
+            </div>
+            <div class="stat-item reveal-scale" style="transition-delay: 0.4s">
+                <div class="stat-number" data-target="5" data-suffix=" лет">0</div>
+                <div class="stat-label">На рынке</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process / About Section -->
+    <section id="process">
+        <div class="about-section">
+            <div class="section-header reveal">
+                <span class="section-label">Как мы работаем</span>
+                <h2 class="section-title">Простой путь к <span class="highlight">результату</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="process-timeline">
+                <div class="timeline-item reveal-left" style="transition-delay: 0.1s">
+                    <div class="timeline-dot">01</div>
+                    <div class="timeline-content">
+                        <h3>Анализ и консультация</h3>
+                        <p>Глубоко изучаем ваш бизнес, выявляем точки роста и определяем, где AI принесёт максимальную пользу. Бесплатная первичная консультация.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-left" style="transition-delay: 0.2s">
+                    <div class="timeline-dot">02</div>
+                    <div class="timeline-content">
+                        <h3>Проектирование решения</h3>
+                        <p>Разрабатываем архитектуру и дизайн решения. Создаём прототип и согласовываем каждый этап с вами.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-left" style="transition-delay: 0.3s">
+                    <div class="timeline-dot">03</div>
+                    <div class="timeline-content">
+                        <h3>Разработка и тестирование</h3>
+                        <p>Итеративная разработка с регулярными демо. Тщательное тестирование на реальных данных и сценариях.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-left" style="transition-delay: 0.4s">
+                    <div class="timeline-dot">04</div>
+                    <div class="timeline-content">
+                        <h3>Запуск и поддержка</h3>
+                        <p>Плавный запуск в production. Обучение команды и круглосуточная техническая поддержка. Постоянное улучшение.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="neon-divider">
+
+    <!-- Showcase Section -->
+    <section id="showcase">
+        <div class="showcase-section">
+            <div class="section-header reveal">
+                <span class="section-label">Портфолио</span>
+                <h2 class="section-title">Наши <span class="highlight">проекты</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="showcase-grid">
+                <div class="showcase-card reveal" style="transition-delay: 0.1s">
+                    <div class="showcase-visual">
+                        <div class="gradient-bg g1"></div>
+                        <div class="showcase-icon">🏪</div>
+                    </div>
+                    <div class="showcase-info">
+                        <span class="showcase-tag tag-cyan">E-Commerce</span>
+                        <h3>AI-ассистент для маркетплейса</h3>
+                        <p>Интеллектуальный помощник по подбору товаров с голосовым управлением и персональными рекомендациями.</p>
+                    </div>
+                </div>
+                <div class="showcase-card reveal" style="transition-delay: 0.2s">
+                    <div class="showcase-visual">
+                        <div class="gradient-bg g2"></div>
+                        <div class="showcase-icon">💇</div>
+                    </div>
+                    <div class="showcase-info">
+                        <span class="showcase-tag tag-magenta">Beauty</span>
+                        <h3>Бот для салона красоты</h3>
+                        <p>Полная автоматизация записи клиентов, напоминания, управление расписанием мастеров и CRM.</p>
+                    </div>
+                </div>
+                <div class="showcase-card reveal" style="transition-delay: 0.3s">
+                    <div class="showcase-visual">
+                        <div class="gradient-bg g3"></div>
+                        <div class="showcase-icon">🍽️</div>
+                    </div>
+                    <div class="showcase-info">
+                        <span class="showcase-tag tag-green">HoReCa</span>
+                        <h3>Бот для ресторана</h3>
+                        <p>Онлайн-меню, приём заказов, бронирование столиков и система лояльности в одном Telegram-боте.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="reviews">
+        <div class="testimonials-section">
+            <div class="section-header reveal">
+                <span class="section-label">Отзывы</span>
+                <h2 class="section-title">Что говорят <span class="highlight">клиенты</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card reveal" style="transition-delay: 0.1s">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Бот обрабатывает 80% обращений без участия менеджеров. Экономия на штате — 40%. Goldenium AI превзошли все ожидания!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar av1">АК</div>
+                        <div>
+                            <div class="author-name">Алексей Козлов</div>
+                            <div class="author-role">CEO, TechMarket</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay: 0.2s">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Внедрили AI-бот для записи клиентов — загрузка мастеров выросла на 35%. Клиенты в восторге от удобства записи.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar av2">МП</div>
+                        <div>
+                            <div class="author-name">Мария Петрова</div>
+                            <div class="author-role">Владелица, Beauty Lab</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay: 0.3s">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Аналитика от Goldenium помогла оптимизировать меню и увеличить средний чек на 25%. Рекомендую однозначно!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar av3">ДС</div>
+                        <div>
+                            <div class="author-name">Дмитрий Соколов</div>
+                            <div class="author-role">Ресторатор, La Maison</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="neon-divider">
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="reveal">
+            <h2>Готовы <span class="highlight">трансформировать</span> бизнес?</h2>
+            <p>Начните путь к автоматизации сегодня. Первая консультация — бесплатно.</p>
+            <a href="#contact" class="btn btn-primary">
+                <span>Обсудить проект</span>
+                <span>→</span>
             </a>
-            <a href="https://t.me/Goldenium" target="_blank" class="contact-btn telegram-btn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.14.14-.26.26-.534.26l.213-3.053 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
-              </svg>
-              Telegram @Goldenium
-            </a>
-          </div>
-          
-          <div style="display:flex;gap:12px;align-items:center;margin-top:20px">
-            <div id="formStatus" class="small"></div>
-          </div>
-          <div class="small" style="margin-top:12px;color:var(--accent)">
-            ⏱️ Мы свяжемся с вами в течение 15 минут для анализа ваших задач!
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div>
-      <div class="card mock-phone fade">
-        <div style="display:flex;justify-content:space-between;align-items:center;color:var(--text-secondary);margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)">
-          <div style="font-weight:600" id="chatTitle">Corporate AI Assistant</div>
-          <div class="small" style="color:var(--success)">Online</div>
         </div>
-        <div class="chat">
-          <div class="bubble bot" id="message1">👋 Welcome! I'm your AI assistant for business process automation. How can I help?</div>
-          <div class="bubble client" id="message2">Need to automate customer bookings</div>
-          <div class="bubble bot" id="message3">Understood. We'll set up a booking system with integration to your calendar and CRM</div>
-          <div class="bubble client" id="message4">And processing of incoming requests</div>
-          <div class="bubble bot" id="message5">✅ Done! The system will automatically process requests 24/7 and forward them to sales department</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- All Benefits Section -->
-  <section class="section">
-    <div class="section-title">
-      <h2 id="benefitsTitle">Comprehensive Business Solutions</h2>
-      <p id="benefitsSubtitle">Automation of key enterprise processes using artificial intelligence</p>
-    </div>
-    
-    <div class="benefits">
-      <div class="benefit">
-        <div class="benefit-icon">🤖</div>
-        <h3 id="benefit1">Intelligent Bots</h3>
-        <p class="small" id="benefitDesc1">AI solutions for request processing, consultations and communication automation with clients</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">🎤</div>
-        <h3 id="benefit2">Voice Solutions</h3>
-        <p class="small" id="benefitDesc2">Automatic calls, reminders, feedback collection and surveys</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">🔄</div>
-        <h3 id="benefit3">Integrations</h3>
-        <p class="small" id="benefitDesc3">Connection to CRM, ERP and other corporate systems via Make.com and API</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">📊</div>
-        <h3 id="benefit4">Analytics & Reporting</h3>
-        <p class="small" id="benefitDesc4">Performance monitoring, automatic reports and real-time analytics</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">💰</div>
-        <h3 id="benefit5">Cost Optimization</h3>
-        <p class="small" id="benefitDesc5">Reduction of personnel costs through automation of routine operations</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">⚡</div>
-        <h3 id="benefit6">24/7 Operation</h3>
-        <p class="small" id="benefitDesc6">Continuous request processing without breaks or weekends</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">🎯</div>
-        <h3 id="benefit7">Data Accuracy</h3>
-        <p class="small" id="benefitDesc7">Minimization of human errors and improvement of information processing quality</p>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">🚀</div>
-        <h3 id="benefit8">Scalability</h3>
-        <p class="small" id="benefitDesc8">Easy adaptation to company growth and changing business processes</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Business Benefits -->
-  <section class="section">
-    <div class="section-title">
-      <h2 id="businessBenefitsTitle">Business Advantages</h2>
-      <p id="businessBenefitsSubtitle">Measurable results and specific benefits for your enterprise</p>
-    </div>
-    
-    <div class="features">
-      <div class="feature">
-        <strong id="feature1">⏱ Time Optimization</strong>
-        <div class="small" id="featureDesc1">Reduction of request processing time by 5-10 times through automation of routine operations</div>
-      </div>
-      <div class="feature">
-        <strong id="feature2">💰 Cost Reduction</strong>
-        <div class="small" id="featureDesc2">Savings on payroll of 1-3 employees while maintaining service quality</div>
-      </div>
-      <div class="feature">
-        <strong id="feature3">📊 Process Transparency</strong>
-        <div class="small" id="featureDesc3">Complete control and analytics of all business processes in real time</div>
-      </div>
-      <div class="feature">
-        <strong id="feature4">🚀 Efficiency Growth</strong>
-        <div class="small" id="featureDesc4">Increase in processed requests and improvement of conversion to sales</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Industries -->
-  <section class="section">
-    <div class="section-title">
-      <h2 id="industriesTitle">Industry Solutions</h2>
-      <p id="industriesSubtitle">Specialized AI solutions for various economic sectors</p>
-    </div>
-    
-    <div class="industries">
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">🏭</div>
-        <strong id="industry1">Industry</strong>
-        <div class="small" id="industryDesc1">Automation of production processes and logistics</div>
-      </div>
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">🚚</div>
-        <strong id="industry2">Logistics</strong>
-        <div class="small" id="industryDesc2">Supply chain management and transport operations</div>
-      </div>
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">🛍️</div>
-        <strong id="industry3">Retail</strong>
-        <div class="small" id="industryDesc3">Automation of sales, service and inventory management</div>
-      </div>
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">🏗️</div>
-        <strong id="industry4">Construction</strong>
-        <div class="small" id="industryDesc4">Project management and document flow automation</div>
-      </div>
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">🏥</div>
-        <strong id="industry5">Healthcare</strong>
-        <div class="small" id="industryDesc5">Patient appointments, reminders and medical data management</div>
-      </div>
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">🎓</div>
-        <strong id="industry6">Education</strong>
-        <div class="small" id="industryDesc6">Automation of application intake and educational process management</div>
-      </div>
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">💼</div>
-        <strong id="industry7">Services</strong>
-        <div class="small" id="industryDesc7">B2B and B2C services, consulting and professional services</div>
-      </div>
-      <div class="industry">
-        <div style="font-size:28px;margin-bottom:12px">💅</div>
-        <strong id="industry8">Beauty Industry</strong>
-        <div class="small" id="industryDesc8">Client bookings, schedule management and loyalty programs</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section class="section">
-    <div class="section-title">
-      <h2 id="processTitle">Implementation Process</h2>
-      <p id="processSubtitle">Clear and transparent process of integrating AI solutions into your business</p>
-    </div>
-    
-    <div class="process">
-      <div class="process-step">
-        <div class="step-number">1</div>
-        <h3 id="step1">Analysis</h3>
-        <p class="small" id="stepDesc1">Deep analysis of business processes and identification of automation points</p>
-      </div>
-      <div class="process-step">
-        <div class="step-number">2</div>
-        <h3 id="step2">Design</h3>
-        <p class="small" id="stepDesc2">Development of technical solution and approval of system architecture</p>
-      </div>
-      <div class="process-step">
-        <div class="step-number">3</div>
-        <h3 id="step3">Implementation</h3>
-        <p class="small" id="stepDesc3">Setup and launch of AI solutions with integration into existing processes</p>
-      </div>
-      <div class="process-step">
-        <div class="step-number">4</div>
-        <h3 id="step4">Support</h3>
-        <p class="small" id="stepDesc4">Team training and technical support of system operation</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Guarantees -->
-  <section class="section">
-    <div class="card text-center">
-      <h2 id="guaranteesTitle">Corporate Guarantees</h2>
-      <p class="lead mb-20" id="guaranteesSubtitle">Official work with full package of documents and professional support</p>
-      <div class="features" style="grid-template-columns:repeat(3,1fr);gap:20px">
-        <div class="feature">
-          <strong id="guarantee1">📄 Contractual Relations</strong>
-          <div class="small" id="guaranteeDesc1">Official service agreement with all guarantees</div>
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-section">
+            <div class="section-header reveal">
+                <span class="section-label">Связаться с нами</span>
+                <h2 class="section-title">Начнём <span class="highlight">диалог</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@goldenium.ai</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <h4>Telegram</h4>
+                            <p>@goldenium_ai</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Локация</h4>
+                            <p>Москва, Россия</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div>
+                            <h4>Время работы</h4>
+                            <p>Пн-Пт: 9:00 — 20:00</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form reveal-right" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Тема">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Расскажите о вашем проекте..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        <span>Отправить сообщение</span>
+                        <span>→</span>
+                    </button>
+                </form>
+            </div>
         </div>
-        <div class="feature">
-          <strong id="guarantee2">🛡️ Technical Support</strong>
-          <div class="small" id="guaranteeDesc2">24/7 support and prompt issue resolution</div>
-        </div>
-        <div class="feature">
-          <strong id="guarantee3">📚 Documentation</strong>
-          <div class="small" id="guaranteeDesc3">Complete technical and user documentation</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Testimonials -->
-  <section class="section">
-    <div class="section-title">
-      <h2 id="testimonialsTitle">Client Reviews</h2>
-      <p id="testimonialsSubtitle">Real results of enterprises after implementing our solutions</p>
-    </div>
-    
-    <div class="testimonials">
-      <div class="testimonial">
-        <div class="testimonial-text" id="testimonial1">
-          "Implemented AI system in production workshop. Automated order accounting and communication with clients. Manager time savings reached 60%."
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">GOLDENIUM AI</div>
+            <ul class="footer-links">
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#process">Процесс</a></li>
+                <li><a href="#showcase">Проекты</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <p class="footer-copy">© 2024 Goldenium AI. Все права защищены. Создано с ❤️ и нейросетями.</p>
         </div>
-        <div class="testimonial-author">
-          <div class="author-avatar">M</div>
-          <div>
-            <strong id="author1">Mikhail Volkov</strong>
-            <div class="small" id="authorRole1">Development Director, Manufacturing Company</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="testimonial">
-        <div class="testimonial-text" id="testimonial2">
-          "Bot replaced two call center operators. The system automatically processes 80% of incoming requests, allowing redistribution of resources to strategic tasks."
-        </div>
-        <div class="testimonial-author">
-          <div class="author-avatar">A</div>
-          <div>
-            <strong id="author2">Anna Smirnova</strong>
-            <div class="small" id="authorRole2">Sales Department Head, Logistics Company</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="testimonial">
-        <div class="testimonial-text" id="testimonial3">
-          "Launched in 2 days! Clients note response speed, and employees freed from routine. Process transparency increased significantly."
-        </div>
-        <div class="testimonial-author">
-          <div class="author-avatar">D</div>
-          <div>
-            <strong id="author3">Dmitry Ivanov</strong>
-            <div class="small" id="authorRole3">Network Owner, Retail Trade</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- FAQ -->
-  <section class="section">
-    <div class="section-title">
-      <h2 id="faqTitle">Questions & Answers</h2>
-      <p id="faqSubtitle">Frequently asked questions about AI solution implementation</p>
-    </div>
-    
-    <div class="faq">
-      <div class="faq-item">
-        <div class="faq-question">
-          <span id="faqQuestion1">What is the cost of implementing AI solutions?</span>
-          <span>+</span>
-        </div>
-        <div class="faq-answer">
-          <span id="faqAnswer1">Cost depends on task complexity and automation scale. Basic solutions start from 25,000₽. After analyzing your business processes, we'll prepare detailed calculation.</span>
-        </div>
-      </div>
-      
-      <div class="faq-item">
-        <div class="faq-question">
-          <span id="faqQuestion2">How long does implementation take?</span>
-          <span>+</span>
-        </div>
-        <div class="faq-answer">
-          <span id="faqAnswer2">Most solutions we implement within 1-3 business days. Complex integrations with corporate systems may take up to 5-7 days.</span>
-        </div>
-      </div>
-      
-      <div class="faq-item">
-        <div class="faq-question">
-          <span id="faqQuestion3">Are technical knowledge required to work with the system?</span>
-          <span>+</span>
-        </div>
-        <div class="faq-answer">
-          <span id="faqAnswer3">No, we set up everything turnkey and train your employees. Management interfaces are intuitive and don't require special knowledge.</span>
-        </div>
-      </div>
-      
-      <div class="faq-item">
-        <div class="faq-question">
-          <span id="faqQuestion4">What technical support is provided?</span>
-          <span>+</span>
-        </div>
-        <div class="faq-answer">
-          <span id="faqAnswer4">We include 30 days of free support after implementation. Then various support packages are available, including 24/7 accompaniment for corporate clients.</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- JavaScript -->
+    <script>
+        // ===== PARTICLE SYSTEM =====
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+        const PARTICLE_COUNT = 80;
+        const CONNECTION_DISTANCE = 150;
+        const MOUSE_RADIUS = 200;
 
-  <!-- Final CTA -->
-  <section class="section text-center">
-    <div class="card">
-      <h2 id="ctaTitle">Ready for Business Automation?</h2>
-      <p class="lead mb-20" id="ctaSubtitle">Submit request for free consultation and implementation cost calculation</p>
-      <div class="contact-buttons" style="justify-content:center">
-        <a href="https://wa.me/79601701988" target="_blank" class="contact-btn whatsapp-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893-.001-3.189-1.262-6.209-3.553-8.503"/>
-          </svg>
-          WhatsApp
-        </a>
-        <a href="https://t.me/Goldenium" target="_blank" class="contact-btn telegram-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.14.14-.26.26-.534.26l.213-3.053 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
-          </svg>
-          Telegram @Goldenium
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-links">
-      <a href="https://t.me/Goldenium" target="_blank">Telegram</a>
-      <a href="#" onclick="document.getElementById('settingsBtn').click()" id="settingsLink">Settings</a>
-      <a href="#faq" id="faqLink">Questions</a>
-    </div>
-    <div class="small">
-      <span id="copyright">© 2025 Goldenium AI Solutions — intelligent business solutions</span><br>
-      <span id="contacts">Contacts:</span> 
-      <a href="https://wa.me/79601701988" style="color:var(--accent);text-decoration:none">WhatsApp</a> • 
-      <a href="https://t.me/Goldenium" style="color:var(--accent);text-decoration:none">Telegram @Goldenium</a>
-    </div>
-  </footer>
-</div>
-
-<!-- Floating CTA -->
-<a class="floating whatsapp-btn" href="https://wa.me/79601701988" target="_blank" style="background:#25D366;right:24px;bottom:24px">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893-.001-3.189-1.262-6.209-3.553-8.503"/>
-  </svg>
-  WhatsApp
-</a>
-
-<a class="floating telegram-btn" href="https://t.me/Goldenium" target="_blank" style="background:#0088cc;right:24px;bottom:90px">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.14.14-.26.26-.534.26l.213-3.053 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
-  </svg>
-  Telegram
-</a>
-
-<!-- Settings Modal -->
-<div id="settingsModal" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:28px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.15);z-index:9999;max-width:500px;width:90%;border:1px solid var(--border)">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-    <strong style="color:var(--text-primary);font-size:18px" id="settingsTitle">Integration Settings</strong>
-    <button id="closeSettings" style="background:transparent;border:0;color:var(--text-secondary);cursor:pointer;font-size:20px">✕</button>
-  </div>
-  <div style="margin-top:16px">
-    <label class="small" style="font-weight:500" id="botTokenLabel">BOT TOKEN (from @BotFather)</label>
-    <input id="botToken" placeholder="123456:ABC-DEF..." style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:14px" />
-  </div>
-  <div style="margin-top:16px">
-    <label class="small" style="font-weight:500" id="chatIdLabel">CHAT ID (for notifications)</label>
-    <input id="chatId" placeholder="123456789" style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:14px" />
-  </div>
-  <div style="margin-top:16px">
-    <label class="small" style="font-weight:500" id="sendModeLabel">Request sending mode</label>
-    <select id="sendMode" style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:14px">
-      <option value="api">Via Bot API (recommended)</option>
-      <option value="deep">Open Telegram</option>
-    </select>
-  </div>
-  <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-    <button id="saveSettings" class="btn" id="saveSettingsText">Save Settings</button>
-    <button id="testSettings" style="background:var(--card);color:var(--text-primary);padding:12px 18px;border-radius:10px;border:1px solid var(--border);cursor:pointer;font-weight:500" id="testSettingsText">Test</button>
-    <button id="clearSettings" style="background:var(--card);color:var(--text-primary);padding:12px 18px;border-radius:10px;border:1px solid var(--border);cursor:pointer;font-weight:500" id="clearSettingsText">Clear</button>
-  </div>
-  <div style="margin-top:16px;color:var(--text-secondary);font-size:13px;line-height:1.5">
-    ⚠ For testing: create a bot via @BotFather and specify token + chat_id to receive notifications
-  </div>
-</div>
-
-<script>
-  // Translations
-  const texts = {
-    ru: {
-      title: "Корпоративная автоматизация с искусственным интеллектом",
-      subtitle: "Внедряем AI-решения для автоматизации бизнес-процессов. Снижаем операционные расходы на 40% по данным наших клиентов",
-      namePlaceholder: "Ваше имя",
-      phonePlaceholder: "+7 900 000-00-00",
-      notePlaceholder: "Опишите задачу для автоматизации...",
-      submit: "📞 Получить консультацию",
-      sending: "Отправляем...",
-      success: "Заявка отправлена! Свяжемся в течение 15 минут.",
-      error: "Ошибка отправки, откроем Telegram для связи.",
-      settingsSaved: "Настройки сохранены!",
-      settingsCleared: "Настройки очищены",
-      confirmClear: "Точно очистить настройки?",
-      testSuccess: "Настройки работают!",
-      testError: "Ошибка: проверьте токен и chat_id",
-      companyName: "Goldenium AI Solutions",
-      companyTagline: "Корпоративная автоматизация · AI-боты · Бизнес-процессы",
-      implementationBadge: "🚀 ВНЕДРЕНИЕ ЗА 24 ЧАСА",
-      stat1: "Операционные расходы",
-      stat2: "Автоматизация процессов",
-      stat3: "Срок внедрения",
-      stat4: "FTE экономия",
-      chatTitle: "Корпоративный AI-ассистент",
-      message1: "👋 Добро пожаловать! Я ваш AI-помощник для автоматизации бизнес-процессов. Чем могу помочь?",
-      message2: "Нужно автоматизировать запись клиентов",
-      message3: "Понимаю. Настроим систему бронирования с интеграцией в ваш календарь и CRM",
-      message4: "И обработку входящих заявок",
-      message5: "✅ Готово! Система будет автоматически обрабатывать заявки 24/7 и передавать в отдел продаж",
-      benefitsTitle: "Комплексные бизнес-решения",
-      benefitsSubtitle: "Автоматизация ключевых процессов предприятия с помощью искусственного интеллекта",
-      benefit1: "Интеллектуальные боты",
-      benefitDesc1: "AI-решения для обработки заявок, консультаций и автоматизации коммуникаций с клиентами",
-      benefit2: "Голосовые решения",
-      benefitDesc2: "Автоматические звонки, напоминания, сбор обратной связи и проведение опросов",
-      benefit3: "Интеграции",
-      benefitDesc3: "Подключение к CRM, ERP и другим корпоративным системам через Make.com и API",
-      benefit4: "Аналитика и отчетность",
-      benefitDesc4: "Мониторинг эффективности, автоматические отчеты и аналитика в реальном времени",
-      benefit5: "Оптимизация расходов",
-      benefitDesc5: "Снижение затрат на персонал за счет автоматизации рутинных операций",
-      benefit6: "Круглосуточная работа",
-      benefitDesc6: "Непрерывная обработка запросов без перерывов и выходных",
-      benefit7: "Точность данных",
-      benefitDesc7: "Минимизация человеческих ошибок и повышение качества обработки информации",
-      benefit8: "Масштабируемость",
-      benefitDesc8: "Легкая адаптация под рост компании и изменение бизнес-процессов",
-      businessBenefitsTitle: "Бизнес-преимущества",
-      businessBenefitsSubtitle: "Измеримые результаты и конкретные выгоды для вашего предприятия",
-      feature1: "⏱ Оптимизация времени",
-      featureDesc1: "Сокращение времени обработки запросов в 5-10 раз за счет автоматизации рутинных операций",
-      feature2: "💰 Снижение затрат",
-      featureDesc2: "Экономия на фонде оплаты труда 1-3 сотрудников при сохранении качества обслуживания",
-      feature3: "📊 Прозрачность процессов",
-      featureDesc3: "Полный контроль и аналитика всех бизнес-процессов в реальном времени",
-      feature4: "🚀 Рост эффективности",
-      featureDesc4: "Увеличение количества обработанных заявок и повышение конверсии в продажи",
-      industriesTitle: "Отраслевые решения",
-      industriesSubtitle: "Специализированные AI-решения для различных секторов экономики",
-      industry1: "Промышленность",
-      industryDesc1: "Автоматизация производственных процессов и логистики",
-      industry2: "Логистика",
-      industryDesc2: "Управление цепочками поставок и транспортными операциями",
-      industry3: "Ритейл",
-      industryDesc3: "Автоматизация продаж, обслуживания и управления запасами",
-      industry4: "Строительство",
-      industryDesc4: "Управление проектами и автоматизация документооборота",
-      industry5: "Здравоохранение",
-      industryDesc5: "Запись пациентов, напоминания и управление медицинскими данными",
-      industry6: "Образование",
-      industryDesc6: "Автоматизация приема заявок и управления образовательным процессом",
-      industry7: "Услуги",
-      industryDesc7: "B2B и B2C сервисы, консалтинг и профессиональные услуги",
-      industry8: "Бьюти-индустрия",
-      industryDesc8: "Запись клиентов, управление расписанием и программами лояльности",
-      processTitle: "Процесс внедрения",
-      processSubtitle: "Четкий и прозрачный процесс интеграции AI-решений в ваш бизнес",
-      step1: "Анализ",
-      stepDesc1: "Глубокий анализ бизнес-процессов и определение точек автоматизации",
-      step2: "Проектирование",
-      stepDesc2: "Разработка технического решения и согласование архитектуры системы",
-      step3: "Внедрение",
-      stepDesc3: "Настройка и запуск AI-решений с интеграцией в существующие процессы",
-      step4: "Поддержка",
-      stepDesc4: "Обучение команды и техническое сопровождение работы системы",
-      guaranteesTitle: "Корпоративные гарантии",
-      guaranteesSubtitle: "Официальная работа с полным пакетом документов и профессиональной поддержкой",
-      guarantee1: "📄 Договорные отношения",
-      guaranteeDesc1: "Официальный договор оказания услуг со всеми гарантиями",
-      guarantee2: "🛡️ Техническая поддержка",
-      guaranteeDesc2: "Круглосуточная поддержка и оперативное решение вопросов",
-      guarantee3: "📚 Документация",
-      guaranteeDesc3: "Полная техническая и пользовательская документация",
-      testimonialsTitle: "Отзывы клиентов",
-      testimonialsSubtitle: "Реальные результаты предприятий после внедрения наших решений",
-      testimonial1: "\"Внедрили AI-систему в производственный цех. Автоматизировали учет заказов и коммуникацию с клиентами. Экономия времени менеджеров составила 60%.\"",
-      author1: "Михаил Волков",
-      authorRole1: "Директор по развитию, Производственная компания",
-      testimonial2: "\"Бот заменил двух операторов колл-центра. Система автоматически обрабатывает 80% входящих запросов, что позволило перераспределить ресурсы на стратегические задачи.\"",
-      author2: "Анна Смирнова",
-      authorRole2: "Руководитель отдела продаж, Логистическая компания",
-      testimonial3: "\"Запустили за 2 дня! Клиенты отмечают скорость ответов, а сотрудники освободились от рутины. Прозрачность процессов выросла в разы.\"",
-      author3: "Дмитрий Иванов",
-      authorRole3: "Владелец сети, Розничная торговля",
-      faqTitle: "Вопросы и ответы",
-      faqSubtitle: "Часто задаваемые вопросы о внедрении AI-решений",
-      faqQuestion1: "Какова стоимость внедрения AI-решений?",
-      faqAnswer1: "Стоимость зависит от сложности задач и масштаба автоматизации. Базовые решения начинаются от 5 000₽. После анализа ваших бизнес-процессов подготовим детальный расчет.",
-      faqQuestion2: "Сколько времени занимает внедрение?",
-      faqAnswer2: "Большинство решений мы внедряем за 1-3 рабочих дня. Сложные интеграции с корпоративными системами могут занять до 5-7 дней.",
-      faqQuestion3: "Требуются ли технические знания для работы с системой?",
-      faqAnswer3: "Нет, мы настраиваем все под ключ и проводим обучение ваших сотрудников. Интерфейсы управления интуитивно понятны и не требуют специальных знаний.",
-      faqQuestion4: "Какая техническая поддержка предоставляется?",
-      faqAnswer4: "Включаем 30 дней бесплатной поддержки после внедрения. Далее доступны различные пакеты техподдержки, включая круглосуточное сопровождение для корпоративных клиентов.",
-      ctaTitle: "Готовы к автоматизации бизнеса?",
-      ctaSubtitle: "Оставьте заявку для получения бесплатной консультации и расчета стоимости внедрения",
-      settingsLink: "Настройки",
-      faqLink: "Вопросы",
-      copyright: "© 2025 Goldenium AI Solutions — интеллектуальные бизнес-решения",
-      contacts: "Контакты:",
-      floatingText: "Написать в WhatsApp",
-      settingsTitle: "Настройки интеграции",
-      botTokenLabel: "BOT TOKEN (из @BotFather)",
-      chatIdLabel: "CHAT ID (для уведомлений)",
-      sendModeLabel: "Режим отправки заявок",
-      saveSettingsText: "Сохранить настройки",
-      testSettingsText: "Проверить",
-      clearSettingsText: "Очистить"
-    },
-    en: {
-      title: "Corporate Automation with Artificial Intelligence",
-      subtitle: "We implement AI solutions for business process automation. Reduce operational costs by 40% according to our clients' data",
-      namePlaceholder: "Your name",
-      phonePlaceholder: "+1 555 000 0000",
-      notePlaceholder: "Describe your automation task...",
-      submit: "📞 Get consultation",
-      sending: "Sending...",
-      success: "Request sent! We'll contact you within 15 minutes.",
-      error: "Send error, opening Telegram for connection.",
-      settingsSaved: "Settings saved!",
-      settingsCleared: "Settings cleared",
-      confirmClear: "Really clear settings?",
-      testSuccess: "Settings work!",
-      testError: "Error: check token and chat_id",
-      companyName: "Goldenium AI Solutions",
-      companyTagline: "Corporate Automation · AI Bots · Business Processes",
-      implementationBadge: "🚀 IMPLEMENTATION IN 24 HOURS",
-      stat1: "Operational costs",
-      stat2: "Process automation",
-      stat3: "Implementation time",
-      stat4: "FTE savings",
-      chatTitle: "Corporate AI Assistant",
-      message1: "👋 Welcome! I'm your AI assistant for business process automation. How can I help?",
-      message2: "Need to automate customer bookings",
-      message3: "Understood. We'll set up a booking system with integration to your calendar and CRM",
-      message4: "And processing of incoming requests",
-      message5: "✅ Done! The system will automatically process requests 24/7 and forward them to sales department",
-      benefitsTitle: "Comprehensive Business Solutions",
-      benefitsSubtitle: "Automation of key enterprise processes using artificial intelligence",
-      benefit1: "Intelligent Bots",
-      benefitDesc1: "AI solutions for request processing, consultations and communication automation with clients",
-      benefit2: "Voice Solutions",
-      benefitDesc2: "Automatic calls, reminders, feedback collection and surveys",
-      benefit3: "Integrations",
-      benefitDesc3: "Connection to CRM, ERP and other corporate systems via Make.com and API",
-      benefit4: "Analytics & Reporting",
-      benefitDesc4: "Performance monitoring, automatic reports and real-time analytics",
-      benefit5: "Cost Optimization",
-      benefitDesc5: "Reduction of personnel costs through automation of routine operations",
-      benefit6: "24/7 Operation",
-      benefitDesc6: "Continuous request processing without breaks or weekends",
-      benefit7: "Data Accuracy",
-      benefitDesc7: "Minimization of human errors and improvement of information processing quality",
-      benefit8: "Scalability",
-      benefitDesc8: "Easy adaptation to company growth and changing business processes",
-      businessBenefitsTitle: "Business Advantages",
-      businessBenefitsSubtitle: "Measurable results and specific benefits for your enterprise",
-      feature1: "⏱ Time Optimization",
-      featureDesc1: "Reduction of request processing time by 5-10 times through automation of routine operations",
-      feature2: "💰 Cost Reduction",
-      featureDesc2: "Savings on payroll of 1-3 employees while maintaining service quality",
-      feature3: "📊 Process Transparency",
-      featureDesc3: "Complete control and analytics of all business processes in real time",
-      feature4: "🚀 Efficiency Growth",
-      featureDesc4: "Increase in processed requests and improvement of conversion to sales",
-      industriesTitle: "Industry Solutions",
-      industriesSubtitle: "Specialized AI solutions for various economic sectors",
-      industry1: "Industry",
-      industryDesc1: "Automation of production processes and logistics",
-      industry2: "Logistics",
-      industryDesc2: "Supply chain management and transport operations",
-      industry3: "Retail",
-      industryDesc3: "Automation of sales, service and inventory management",
-      industry4: "Construction",
-      industryDesc4: "Project management and document flow automation",
-      industry5: "Healthcare",
-      industryDesc5: "Patient appointments, reminders and medical data management",
-      industry6: "Education",
-      industryDesc6: "Automation of application intake and educational process management",
-      industry7: "Services",
-      industryDesc7: "B2B and B2C services, consulting and professional services",
-      industry8: "Beauty Industry",
-      industryDesc8: "Client bookings, schedule management and loyalty programs",
-      processTitle: "Implementation Process",
-      processSubtitle: "Clear and transparent process of integrating AI solutions into your business",
-      step1: "Analysis",
-      stepDesc1: "Deep analysis of business processes and identification of automation points",
-      step2: "Design",
-      stepDesc2: "Development of technical solution and approval of system architecture",
-      step3: "Implementation",
-      stepDesc3: "Setup and launch of AI solutions with integration into existing processes",
-      step4: "Support",
-      stepDesc4: "Team training and technical support of system operation",
-      guaranteesTitle: "Corporate Guarantees",
-      guaranteesSubtitle: "Official work with full package of documents and professional support",
-      guarantee1: "📄 Contractual Relations",
-      guaranteeDesc1: "Official service agreement with all guarantees",
-      guarantee2: "🛡️ Technical Support",
-      guaranteeDesc2: "24/7 support and prompt issue resolution",
-      guarantee3: "📚 Documentation",
-      guaranteeDesc3: "Complete technical and user documentation",
-      testimonialsTitle: "Client Reviews",
-      testimonialsSubtitle: "Real results of enterprises after implementing our solutions",
-      testimonial1: "\"Implemented AI system in production workshop. Automated order accounting and communication with clients. Manager time savings reached 60%.\"",
-      author1: "Mikhail Volkov",
-      authorRole1: "Development Director, Manufacturing Company",
-      testimonial2: "\"Bot replaced two call center operators. The system automatically processes 80% of incoming requests, allowing redistribution of resources to strategic tasks.\"",
-      author2: "Anna Smirnova",
-      authorRole2: "Sales Department Head, Logistics Company",
-      testimonial3: "\"Launched in 2 days! Clients note response speed, and employees freed from routine. Process transparency increased significantly.\"",
-      author3: "Dmitry Ivanov",
-      authorRole3: "Network Owner, Retail Trade",
-      faqTitle: "Questions & Answers",
-      faqSubtitle: "Frequently asked questions about AI solution implementation",
-      faqQuestion1: "What is the cost of implementing AI solutions?",
-      faqAnswer1: "Cost depends on task complexity and automation scale. Basic solutions start from 5,000₽. After analyzing your business processes, we'll prepare detailed calculation.",
-      faqQuestion2: "How long does implementation take?",
-      faqAnswer2: "Most solutions we implement within 1-3 business days. Complex integrations with corporate systems may take up to 5-7 days.",
-      faqQuestion3: "Are technical knowledge required to work with the system?",
-      faqAnswer3: "No, we set up everything turnkey and train your employees. Management interfaces are intuitive and don't require special knowledge.",
-      faqQuestion4: "What technical support is provided?",
-      faqAnswer4: "We include 30 days of free support after implementation. Then various support packages are available, including 24/7 accompaniment for corporate clients.",
-      ctaTitle: "Ready for Business Automation?",
-      ctaSubtitle: "Submit request for free consultation and implementation cost calculation",
-      settingsLink: "Settings",
-      faqLink: "Questions",
-      copyright: "© 2025 Goldenium AI Solutions — intelligent business solutions",
-      contacts: "Contacts:",
-      floatingText: "Write to WhatsApp",
-      settingsTitle: "Integration Settings",
-      botTokenLabel: "BOT TOKEN (from @BotFather)",
-      chatIdLabel: "CHAT ID (for notifications)",
-      sendModeLabel: "Request sending mode",
-      saveSettingsText: "Save Settings",
-      testSettingsText: "Test",
-      clearSettingsText: "Clear"
-    },
-    es: {
-      title: "Automatización Corporativa con Inteligencia Artificial",
-      subtitle: "Implementamos soluciones AI para automatización de procesos. Reducimos costos operativos en 40% según datos de clientes",
-      namePlaceholder: "Tu nombre",
-      phonePlaceholder: "+34 600 000 000",
-      notePlaceholder: "Describe tu tarea de automatización...",
-      submit: "📞 Obtener consulta",
-      sending: "Enviando...",
-      success: "Solicitud enviada. Contactaremos en 15 minutos.",
-      error: "Error al enviar, abriendo Telegram para conexión.",
-      settingsSaved: "Configuración guardada!",
-      settingsCleared: "Configuración eliminada",
-      confirmClear: "¿Realmente borrar configuración?",
-      testSuccess: "Configuración funciona!",
-      testError: "Error: verifica token y chat_id",
-      companyName: "Goldenium AI Solutions",
-      companyTagline: "Automatización Corporativa · Bots AI · Procesos Empresariales",
-      implementationBadge: "🚀 IMPLEMENTACIÓN EN 24 HORAS",
-      stat1: "Costos operativos",
-      stat2: "Automatización de procesos",
-      stat3: "Tiempo de implementación",
-      stat4: "Ahorro FTE",
-      chatTitle: "Asistente IA Corporativo",
-      message1: "👋 ¡Bienvenido! Soy tu asistente IA para automatización de procesos empresariales. ¿Cómo puedo ayudarte?",
-      message2: "Necesito automatizar reservas de clientes",
-      message3: "Entendido. Configuraremos un sistema de reservas con integración a tu calendario y CRM",
-      message4: "Y procesamiento de solicitudes entrantes",
-      message5: "✅ ¡Listo! El sistema procesará automáticamente solicitudes 24/7 y las enviará al departamento de ventas",
-      benefitsTitle: "Soluciones Empresariales Integrales",
-      benefitsSubtitle: "Automatización de procesos empresariales clave usando inteligencia artificial",
-      benefit1: "Bots Inteligentes",
-      benefitDesc1: "Soluciones AI para procesamiento de solicitudes, consultas y automatización de comunicaciones con clientes",
-      benefit2: "Soluciones de Voz",
-      benefitDesc2: "Llamadas automáticas, recordatorios, recolección de comentarios y encuestas",
-      benefit3: "Integraciones",
-      benefitDesc3: "Conexión a CRM, ERP y otros sistemas corporativos vía Make.com y API",
-      benefit4: "Analítica e Informes",
-      benefitDesc4: "Monitoreo de rendimiento, informes automáticos y analítica en tiempo real",
-      benefit5: "Optimización de Costos",
-      benefitDesc5: "Reducción de costos de personal mediante automatización de operaciones rutinarias",
-      benefit6: "Operación 24/7",
-      benefitDesc6: "Procesamiento continuo de solicitudes sin interrupciones ni fines de semana",
-      benefit7: "Precisión de Datos",
-      benefitDesc7: "Minimización de errores humanos y mejora de la calidad del procesamiento de información",
-      benefit8: "Escalabilidad",
-      benefitDesc8: "Fácil adaptación al crecimiento de la empresa y cambios en procesos empresariales",
-      businessBenefitsTitle: "Ventajas Empresariales",
-      businessBenefitsSubtitle: "Resultados medibles y beneficios específicos para tu empresa",
-      feature1: "⏱ Optimización de Tiempo",
-      featureDesc1: "Reducción del tiempo de procesamiento de solicitudes 5-10 veces mediante automatización de operaciones rutinarias",
-      feature2: "💰 Reducción de Costos",
-      featureDesc2: "Ahorro en nómina de 1-3 empleados manteniendo la calidad del servicio",
-      feature3: "📊 Transparencia de Procesos",
-      featureDesc3: "Control completo y analítica de todos los procesos empresariales en tiempo real",
-      feature4: "🚀 Crecimiento de Eficiencia",
-      featureDesc4: "Aumento de solicitudes procesadas y mejora de conversión en ventas",
-      industriesTitle: "Soluciones Industriales",
-      industriesSubtitle: "Soluciones AI especializadas para varios sectores económicos",
-      industry1: "Industria",
-      industryDesc1: "Automatización de procesos productivos y logística",
-      industry2: "Logística",
-      industryDesc2: "Gestión de cadena de suministro y operaciones de transporte",
-      industry3: "Minorista",
-      industryDesc3: "Automatización de ventas, servicio y gestión de inventario",
-      industry4: "Construcción",
-      industryDesc4: "Gestión de proyectos y automatización de flujo de documentos",
-      industry5: "Salud",
-      industryDesc5: "Citas de pacientes, recordatorios y gestión de datos médicos",
-      industry6: "Educación",
-      industryDesc6: "Automatización de admisión de solicitudes y gestión del proceso educativo",
-      industry7: "Servicios",
-      industryDesc7: "Servicios B2B y B2C, consultoría y servicios profesionales",
-      industry8: "Industria de Belleza",
-      industryDesc8: "Reservas de clientes, gestión de horarios y programas de fidelización",
-      processTitle: "Proceso de Implementación",
-      processSubtitle: "Proceso claro y transparente de integración de soluciones AI en tu negocio",
-      step1: "Análisis",
-      stepDesc1: "Análisis profundo de procesos empresariales e identificación de puntos de automatización",
-      step2: "Diseño",
-      stepDesc2: "Desarrollo de solución técnica y aprobación de arquitectura del sistema",
-      step3: "Implementación",
-      stepDesc3: "Configuración y lanzamiento de soluciones AI con integración en procesos existentes",
-      step4: "Soporte",
-      stepDesc4: "Capacitación del equipo y soporte técnico de operación del sistema",
-      guaranteesTitle: "Garantías Corporativas",
-      guaranteesSubtitle: "Trabajo oficial con paquete completo de documentos y soporte profesional",
-      guarantee1: "📄 Relaciones Contractuales",
-      guaranteeDesc1: "Acuerdo de servicio oficial con todas las garantías",
-      guarantee2: "🛡️ Soporte Técnico",
-      guaranteeDesc2: "Soporte 24/7 y resolución rápida de problemas",
-      guarantee3: "📚 Documentación",
-      guaranteeDesc3: "Documentación técnica y de usuario completa",
-      testimonialsTitle: "Opiniones de Clientes",
-      testimonialsSubtitle: "Resultados reales de empresas después de implementar nuestras soluciones",
-      testimonial1: "\"Implementamos sistema AI en taller de producción. Automatizamos contabilidad de pedidos y comunicación con clientes. El ahorro de tiempo de gerentes alcanzó 60%.\"",
-      author1: "Mikhail Volkov",
-      authorRole1: "Director de Desarrollo, Empresa Manufacturera",
-      testimonial2: "\"Bot reemplazó dos operadores de call center. El sistema procesa automáticamente 80% de solicitudes entrantes, permitiendo redistribuir recursos a tareas estratégicas.\"",
-      author2: "Anna Smirnova",
-      authorRole2: "Jefa de Departamento de Ventas, Empresa Logística",
-      testimonial3: "\"¡Lanzado en 2 días! Clientes notan velocidad de respuesta, y empleados se liberaron de rutina. La transparencia de procesos aumentó significativamente.\"",
-      author3: "Dmitry Ivanov",
-      authorRole3: "Dueño de Red, Comercio Minorista",
-      faqTitle: "Preguntas y Respuestas",
-      faqSubtitle: "Preguntas frecuentes sobre implementación de soluciones AI",
-      faqQuestion1: "¿Cuál es el costo de implementar soluciones AI?",
-      faqAnswer1: "El costo depende de la complejidad de las tareas y la escala de automatización. Las soluciones básicas comienzan desde 5,000₽. Después de analizar tus procesos empresariales, prepararemos cálculo detallado.",
-      faqQuestion2: "¿Cuánto tiempo toma la implementación?",
-      faqAnswer2: "La mayoría de soluciones las implementamos en 1-3 días laborables. Integraciones complejas con sistemas corporativos pueden tomar hasta 5-7 días.",
-      faqQuestion3: "¿Se requieren conocimientos técnicos para trabajar con el sistema?",
-      faqAnswer3: "No, configuramos todo listo para usar y capacitamos a tus empleados. Las interfaces de gestión son intuitivas y no requieren conocimientos especiales.",
-      faqQuestion4: "¿Qué soporte técnico se proporciona?",
-      faqAnswer4: "Incluimos 30 días de soporte gratuito después de la implementación. Luego están disponibles varios paquetes de soporte, incluido acompañamiento 24/7 para clientes corporativos.",
-      ctaTitle: "¿Listo para la Automatización Empresarial?",
-      ctaSubtitle: "Envía solicitud para consulta gratuita y cálculo de costo de implementación",
-      settingsLink: "Configuración",
-      faqLink: "Preguntas",
-      copyright: "© 2025 Goldenium AI Solutions — soluciones empresariales inteligentes",
-      contacts: "Contactos:",
-      floatingText: "Escribir a WhatsApp",
-      settingsTitle: "Configuración de Integración",
-      botTokenLabel: "BOT TOKEN (de @BotFather)",
-      chatIdLabel: "CHAT ID (para notificaciones)",
-      sendModeLabel: "Modo de envío de solicitudes",
-      saveSettingsText: "Guardar Configuración",
-      testSettingsText: "Probar",
-      clearSettingsText: "Limpiar"
-    }
-  };
-
-  // Settings management
-  function loadSettings() {
-    return {
-      botToken: localStorage.getItem('gold_bot_token') || '',
-      chatId: localStorage.getItem('gold_chat_id') || '',
-      sendMode: localStorage.getItem('gold_send_mode') || 'deep'
-    };
-  }
-  
-  function saveSettings(obj) {
-    localStorage.setItem('gold_bot_token', obj.botToken || '');
-    localStorage.setItem('gold_chat_id', obj.chatId || '');
-    localStorage.setItem('gold_send_mode', obj.sendMode || 'deep');
-  }
-
-  // Phone validation
-  function validatePhone(phone) {
-    return phone.replace(/\s/g, '').length >= 10;
-  }
-
-  // Test Telegram settings
-  async function testTelegramSettings(token, chatId) {
-    if (!token || !chatId) return false;
-    const url = `https://api.telegram.org/bot${encodeURIComponent(token)}/getMe`;
-    try {
-      const resp = await fetch(url);
-      const data = await resp.json();
-      return data && data.ok;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  // DOM elements
-  const langBtns = document.querySelectorAll('.langbtn');
-  const titleEl = document.getElementById('title');
-  const subtitleEl = document.getElementById('subtitle');
-  const nameInp = document.getElementById('clientName');
-  const phoneInp = document.getElementById('clientPhone');
-  const noteInp = document.getElementById('note');
-  const formStatus = document.getElementById('formStatus');
-  const settingsBtn = document.getElementById('settingsBtn');
-  const settingsModal = document.getElementById('settingsModal');
-  const closeSettings = document.getElementById('closeSettings');
-  const saveSettingsBtn = document.getElementById('saveSettings');
-  const testSettingsBtn = document.getElementById('testSettings');
-  const clearSettingsBtn = document.getElementById('clearSettings');
-  const botTokenInput = document.getElementById('botToken');
-  const chatIdInput = document.getElementById('chatId');
-  const sendModeSelect = document.getElementById('sendMode');
-
-  // Language handling
-  let lang = 'en';
-  function applyLang(l) {
-    lang = l;
-    const t = texts[l];
-    
-    // Update all elements with IDs
-    document.querySelectorAll('[id]').forEach(el => {
-      const id = el.id;
-      if (t[id] !== undefined) {
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-          el.placeholder = t[id];
-        } else {
-          el.textContent = t[id];
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         }
-      }
-    });
-    
-    // Update business type options
-    const businessTypeSelect = document.getElementById('businessType');
-    if (businessTypeSelect && l === 'ru') {
-      businessTypeSelect.innerHTML = `
-        <option value="production">Производство</option>
-        <option value="logistics">Логистика и транспорт</option>
-        <option value="retail">Оптово-розничная торговля</option>
-        <option value="construction">Строительство и аренда</option>
-        <option value="medical">Медицина и лаборатории</option>
-        <option value="education">Образование и консалтинг</option>
-        <option value="services">Услуги и B2B</option>
-        <option value="beauty">Бьюти-индустрия</option>
-      `;
-    } else if (businessTypeSelect && l === 'en') {
-      businessTypeSelect.innerHTML = `
-        <option value="production">Production</option>
-        <option value="logistics">Logistics and transport</option>
-        <option value="retail">Wholesale and retail trade</option>
-        <option value="construction">Construction and rental</option>
-        <option value="medical">Medicine and laboratories</option>
-        <option value="education">Education and consulting</option>
-        <option value="services">Services and B2B</option>
-        <option value="beauty">Beauty industry</option>
-      `;
-    } else if (businessTypeSelect && l === 'es') {
-      businessTypeSelect.innerHTML = `
-        <option value="production">Producción</option>
-        <option value="logistics">Logística y transporte</option>
-        <option value="retail">Comercio mayorista y minorista</option>
-        <option value="construction">Construcción y alquiler</option>
-        <option value="medical">Medicina y laboratorios</option>
-        <option value="education">Educación y consultoría</option>
-        <option value="services">Servicios y B2B</option>
-        <option value="beauty">Industria de belleza</option>
-      `;
-    }
-  }
-  
-  langBtns.forEach(btn => {
-    btn.addEventListener('click', () => { 
-      applyLang(btn.dataset.lang); 
-    });
-  });
 
-  // Settings modal
-  settingsBtn.addEventListener('click', () => {
-    const s = loadSettings();
-    botTokenInput.value = s.botToken;
-    chatIdInput.value = s.chatId;
-    sendModeSelect.value = s.sendMode;
-    settingsModal.style.display = 'block';
-  });
-  
-  closeSettings.addEventListener('click', () => settingsModal.style.display = 'none');
-  
-  clearSettingsBtn.addEventListener('click', () => {
-    if (confirm(texts[lang].confirmClear)) {
-      localStorage.removeItem('gold_bot_token');
-      localStorage.removeItem('gold_chat_id');
-      localStorage.removeItem('gold_send_mode');
-      botTokenInput.value = '';
-      chatIdInput.value = '';
-      sendModeSelect.value = 'deep';
-      alert(texts[lang].settingsCleared);
-    }
-  });
-  
-  saveSettingsBtn.addEventListener('click', () => {
-    saveSettings({
-      botToken: botTokenInput.value.trim(),
-      chatId: chatIdInput.value.trim(),
-      sendMode: sendModeSelect.value
-    });
-    settingsModal.style.display = 'none';
-    alert(texts[lang].settingsSaved);
-  });
-  
-  testSettingsBtn.addEventListener('click', async () => {
-    const token = botTokenInput.value.trim();
-    const chatId = chatIdInput.value.trim();
-    if (!token || !chatId) {
-      alert('Fill in token and chat_id');
-      return;
-    }
-    testSettingsBtn.disabled = true;
-    testSettingsBtn.textContent = texts[lang].sending;
-    const isValid = await testTelegramSettings(token, chatId);
-    testSettingsBtn.disabled = false;
-    testSettingsBtn.textContent = texts[lang].testSettingsText;
-    alert(isValid ? texts[lang].testSuccess : texts[lang].testError);
-  });
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 0.5;
+                this.color = Math.random() > 0.5 ? '0, 240, 255' : '255, 0, 229';
+                this.alpha = Math.random() * 0.5 + 0.2;
+            }
 
-  // FAQ toggle
-  document.querySelectorAll('.faq-question').forEach(question => {
-    question.addEventListener('click', () => {
-      const answer = question.nextElementSibling;
-      const isVisible = answer.style.display === 'block';
-      answer.style.display = isVisible ? 'none' : 'block';
-      question.querySelector('span:last-child').textContent = isVisible ? '+' : '−';
-    });
-  });
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
 
-  // Initialize
-  applyLang('en');
-  const s = loadSettings();
-  if (s.botToken) botTokenInput.value = s.botToken;
-  if (s.chatId) chatIdInput.value = s.chatId;
-  if (s.sendMode) sendModeSelect.value = s.sendMode;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
 
-  // Close modal on ESC
-  window.addEventListener('keydown', (e) => { 
-    if (e.key === 'Escape') settingsModal.style.display = 'none'; 
-  });
-  
-  // Add spin animation for loading
-  const style = document.createElement('style');
-  style.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
-  document.head.appendChild(style);
-</script>
+                if (mouse.x !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < MOUSE_RADIUS) {
+                        const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
+                        this.vx -= (dx / dist) * force * 0.02;
+                        this.vy -= (dy / dist) * force * 0.02;
+                    }
+                }
+
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > 2) {
+                    this.vx = (this.vx / speed) * 2;
+                    this.vy = (this.vy / speed) * 2;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius * 3, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.alpha * 0.15})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < CONNECTION_DISTANCE) {
+                        const opacity = (1 - dist / CONNECTION_DISTANCE) * 0.15;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        resizeCanvas();
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+
+            const glow = document.getElementById('cursorGlow');
+            if (glow) {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const statNumbers = document.querySelectorAll('.stat-number');
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'));
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    let current = 0;
+                    const increment = target / 60;
+                    const duration = 2000;
+                    const stepTime = duration / 60;
+
+                    const counter = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(counter);
+                        }
+                        el.textContent = Math.floor(current) + suffix;
+                    }, stepTime);
+
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => counterObserver.observe(el));
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const btn = this.querySelector('.btn-submit span:first-child');
+            const originalText = btn.textContent;
+            btn.textContent = 'Отправлено! ✓';
+            this.querySelector('.btn-submit').style.background = 'linear-gradient(135deg, #00ff88, #00f0ff)';
+
+            setTimeout(() => {
+                btn.textContent = originalText;
+                this.querySelector('.btn-submit').style.background = '';
+                this.reset();
+            }, 3000);
+        });
+
+        // ===== TILT EFFECT ON CARDS =====
+        document.querySelectorAll('.feature-card, .showcase-card, .testimonial-card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / centerY * -5;
+                const rotateY = (x - centerX) / centerX * 5;
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // ===== TYPING EFFECT FOR HERO BADGE =====
+        const badge = document.querySelector('.hero-badge');
+        if (badge) {
+            const text = badge.textContent;
+            badge.textContent = '';
+            badge.style.opacity = '1';
+            let i = 0;
+            function typeWriter() {
+                if (i < text.length) {
+                    badge.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 60);
+                }
+            }
+            setTimeout(typeWriter, 800);
+        }
+
+        // ===== ACTIVE NAV LINK HIGHLIGHT =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksAll = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksAll.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--neon-cyan)';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
