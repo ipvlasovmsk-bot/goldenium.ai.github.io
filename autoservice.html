@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPro — Премиальный автосервис</title>
+    <meta name="description" content="Профессиональный автосервис с гарантией качества. Диагностика, ремонт, ТО, покраска.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- GSAP + ScrollTrigger + TextPlugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <style>
+        /* ===== RESET ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --orange: #ff6b00;
+            --orange-light: #ff9a3c;
+            --blue: #00a8ff;
+            --blue-dark: #0066cc;
+            --cyan: #00e5ff;
+            --red: #ff2d55;
+            --dark-1: #0a0a0f;
+            --dark-2: #111118;
+            --dark-3: #1a1a25;
+            --dark-4: #22222f;
+            --text: #e8e8f0;
+            --text-dim: #7a7a8e;
+            --glass: rgba(255,255,255,0.04);
+            --glass-border: rgba(255,255,255,0.08);
+        }
+
+        html { scroll-behavior: auto; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark-1);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLL PROGRESS BAR ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange), var(--blue), var(--cyan));
+            z-index: 10000;
+            width: 0%;
+            box-shadow: 0 0 15px var(--orange), 0 0 30px var(--blue);
+        }
+
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--dark-1);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .loader-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, var(--orange), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 3px;
+            background: var(--dark-3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--orange), var(--blue));
+            border-radius: 3px;
+        }
+
+        .loader-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--dark-1); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--orange), var(--blue));
+            border-radius: 5px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 9000;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.7rem 3rem;
+            background: rgba(10, 10, 15, 0.95);
+            border-bottom-color: rgba(255, 107, 0, 0.15);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+
+        .nav-brand-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-brand-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            color: var(--text);
+        }
+
+        .nav-brand-text span {
+            color: var(--orange);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--orange);
+            box-shadow: 0 0 8px var(--orange);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover { color: var(--orange); }
+        .nav-menu a:hover::after { width: 100%; }
+
+        .nav-phone {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: text-shadow 0.3s;
+        }
+
+        .nav-phone:hover {
+            text-shadow: 0 0 15px rgba(255, 107, 0, 0.5);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 9001;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 2px;
+            background: var(--orange);
+            transition: all 0.3s;
+            box-shadow: 0 0 5px rgba(255, 107, 0, 0.3);
+        }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg-gradient {
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(255, 107, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 168, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(0, 229, 255, 0.04) 0%, transparent 40%),
+                linear-gradient(180deg, var(--dark-1) 0%, var(--dark-2) 100%);
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .hero-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 3rem;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 2rem;
+            background: rgba(255, 107, 0, 0.05);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.05);
+        }
+
+        .hero-tag .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--orange);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.5); }
+            50% { opacity: 0.5; box-shadow: 0 0 0 8px rgba(255, 107, 0, 0); }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            line-height: 0.95;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero h1 .line-inner {
+            display: block;
+            transform: translateY(120%);
+        }
+
+        .hero h1 .text-stroke {
+            -webkit-text-stroke: 2px var(--orange);
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 0, 0.2));
+        }
+
+        .hero h1 .text-fill {
+            color: var(--text);
+        }
+
+        .hero h1 .text-gradient {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-dim);
+            max-width: 500px;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2.2rem;
+            border-radius: 60px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            color: #000;
+            box-shadow: 0 4px 25px rgba(255, 107, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 40px rgba(255, 107, 0, 0.4);
+        }
+
+        .btn-primary .btn-shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover .btn-shine { left: 100%; }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            box-shadow: 0 0 25px rgba(0, 168, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* ===== HERO STATS BAR ===== */
+        .hero-stats {
+            position: absolute;
+            bottom: 3rem;
+            left: 3rem;
+            right: 3rem;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 2.5rem;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+        }
+
+        .hero-stat {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-stat::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 40px;
+            background: var(--glass-border);
+        }
+
+        .hero-stat:last-child::after { display: none; }
+
+        .hero-stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--orange), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.3rem;
+        }
+
+        /* ===== SECTION STYLING ===== */
+        section { position: relative; z-index: 1; }
+
+        .section-pad { padding: 8rem 3rem; }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--orange);
+            box-shadow: 0 0 5px var(--orange);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: 3px;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .section-title .highlight {
+            background: linear-gradient(135deg, var(--orange), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee-section {
+            overflow: hidden;
+            padding: 2rem 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            background: var(--dark-2);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 4rem;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            white-space: nowrap;
+            color: var(--dark-4);
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .marquee-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--orange);
+            box-shadow: 0 0 10px var(--orange);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+        }
+
+        .service-card {
+            position: relative;
+            background: var(--dark-2);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange), var(--blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 107, 0, 0.2);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 107, 0, 0.05);
+        }
+
+        .service-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .service-card:hover .service-num {
+            color: rgba(255, 107, 0, 0.08);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 107, 0, 0.08);
+            border: 1px solid rgba(255, 107, 0, 0.12);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            background: rgba(255, 107, 0, 0.15);
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.1);
+        }
+
+        .service-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .service-price span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: var(--orange);
+        }
+
+        .service-arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--text-dim);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-arrow {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+        }
+
+        /* ===== WHY US (HORIZONTAL SCROLL) ===== */
+        .why-section {
+            overflow: hidden;
+            background: var(--dark-2);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .why-track {
+            display: flex;
+            gap: 2rem;
+            padding: 4rem 3rem;
+        }
+
+        .why-card {
+            min-width: 380px;
+            background: var(--dark-3);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .why-card-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            line-height: 1;
+            background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(0,168,255,0.1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .why-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .why-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 1rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        .gallery-bg {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover .gallery-bg { transform: scale(1.1); }
+
+        .g-bg-1 { background: linear-gradient(135deg, #1a1020, #2a1535, #1a2030); }
+        .g-bg-2 { background: linear-gradient(135deg, #102030, #153040, #1a2535); }
+        .g-bg-3 { background: linear-gradient(135deg, #201a10, #302515, #251a10); }
+        .g-bg-4 { background: linear-gradient(135deg, #101a20, #152a35, #1a2530); }
+        .g-bg-5 { background: linear-gradient(135deg, #201510, #352015, #2a1510); }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.8) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .gallery-overlay h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .gallery-emoji {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            opacity: 0.4;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews-track {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding-bottom: 1rem;
+        }
+
+        .reviews-track::-webkit-scrollbar { display: none; }
+
+        .review-card {
+            min-width: 380px;
+            background: var(--dark-2);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            border-color: rgba(255, 107, 0, 0.2);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 0.2rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            color: var(--orange);
+        }
+
+        .review-text {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            color: #000;
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+        }
+
+        .review-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .review-car {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(255, 107, 0, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(0, 168, 255, 0.04) 0%, transparent 60%),
+                var(--dark-1);
+        }
+
+        .cta-section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+            max-width: 1100px;
+        }
+
+        .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .contact-icon-box {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            background: rgba(255, 107, 0, 0.08);
+            border: 1px solid rgba(255, 107, 0, 0.12);
+        }
+
+        .contact-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-item p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+        .form-row { display: flex; gap: 1rem; }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 1rem 1.3rem;
+            background: var(--dark-2);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.08);
+        }
+
+        .contact-form textarea { min-height: 120px; resize: vertical; }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--text-dim);
+        }
+
+        .contact-form select { cursor: pointer; }
+        .contact-form select option { background: var(--dark-2); }
+
+        .form-submit { align-self: flex-start; }
+
+        /* ===== MAP ===== */
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            margin-top: 3rem;
+            max-width: 1100px;
+            background: var(--dark-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-dim);
+        }
+
+        .map-placeholder .pin { font-size: 3rem; animation: bounce 2s ease-in-out infinite; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--glass-border);
+            background: var(--dark-2);
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding: 4rem 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand-text span { color: var(--orange); }
+
+        .footer-desc {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.2rem;
+            color: var(--orange);
+        }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col ul li { margin-bottom: 0.6rem; }
+
+        .footer-col ul a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul a:hover { color: var(--orange); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--glass-border);
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+            .gallery-item:nth-child(1) { grid-column: span 2; }
+            .gallery-item:nth-child(4) { grid-column: span 1; }
+            .footer-main { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.4s;
+                border-left: 1px solid var(--glass-border);
+            }
+
+            .nav-menu.open { right: 0; }
+            .hamburger { display: flex; }
+            .nav-phone { display: none; }
+
+            .hero-content { padding: 0 1.5rem; }
+            .hero-stats { left: 1.5rem; right: 1.5rem; flex-wrap: wrap; gap: 1rem; padding: 1.2rem; }
+            .hero-stat::after { display: none; }
+            .hero-stat { flex: 1; min-width: 100px; }
+
+            .section-pad { padding: 5rem 1.5rem; }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+            .gallery-item:nth-child(4) { grid-column: span 1; }
+
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { flex-direction: column; }
+
+            .footer-main { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+
+            .why-card { min-width: 300px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: clamp(3rem, 12vw, 5rem); }
+            .cta-section h2 { font-size: clamp(2.5rem, 8vw, 4rem); }
+        }
+
+        /* ===== MAGNETIC BUTTON CURSOR ===== */
+        .magnetic { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">AUTOPRO</div>
+        <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+        <div class="loader-text" id="loaderText">ЗАГРУЗКА СИСТЕМЫ...</div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand">
+            <svg class="nav-brand-icon" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="18" stroke="url(#brandGrad)" stroke-width="2"/>
+                <path d="M14 26 L20 12 L26 26" stroke="url(#brandGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <line x1="16" y1="22" x2="24" y2="22" stroke="url(#brandGrad)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+                        <stop offset="0%" stop-color="#ff6b00"/>
+                        <stop offset="100%" stop-color="#00a8ff"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="nav-brand-text">AUTO<span>PRO</span></div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#why">Почему мы</a></li>
+            <li><a href="#gallery">Работы</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+        <a href="tel:+74951234567" class="nav-phone">📞 +7 (495) 123-45-67</a>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-video">
+            <div class="hero-bg-gradient"></div>
+        </div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <div class="hero-tag">
+                <div class="pulse-dot"></div>
+                Запись онлайн 24/7
+            </div>
+            <h1>
+                <span class="line"><span class="line-inner text-stroke">ПРОФЕССИОНАЛЬНЫЙ</span></span>
+                <span class="line"><span class="line-inner text-fill">АВТОСЕРВИС</span></span>
+                <span class="line"><span class="line-inner text-gradient">НОВОГО УРОВНЯ</span></span>
+            </h1>
+            <p class="hero-desc">Диагностика, ремонт и обслуживание любых марок автомобилей. Немецкое оборудование, гарантия на все работы.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary magnetic">
+                    <span class="btn-shine"></span>
+                    Записаться на ремонт →
+                </a>
+                <a href="#services" class="btn btn-ghost magnetic">Наши услуги</a>
+            </div>
+        </div>
+        <div class="hero-stats" id="heroStats">
+            <div class="hero-stat">
+                <div class="hero-stat-num" data-count="15">0</div>
+                <div class="hero-stat-label">Лет опыта</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num" data-count="25000" data-step="500">0</div>
+                <div class="hero-stat-label">Авто отремонтировано</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num" data-count="12">0</div>
+                <div class="hero-stat-label">Подъёмников</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num" data-count="98" data-suffix="%">0</div>
+                <div class="hero-stat-label">Клиентов довольны</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-item">ДИАГНОСТИКА <span class="dot"></span></div>
+            <div class="marquee-item">КУЗОВНОЙ РЕМОНТ <span class="dot"></span></div>
+            <div class="marquee-item">ПОКРАСКА <span class="dot"></span></div>
+            <div class="marquee-item">ДВИГАТЕЛЬ <span class="dot"></span></div>
+            <div class="marquee-item">ПОДВЕСКА <span class="dot"></span></div>
+            <div class="marquee-item">ЭЛЕКТРИКА <span class="dot"></span></div>
+            <div class="marquee-item">КОНДИЦИОНЕР <span class="dot"></span></div>
+            <div class="marquee-item">ШИНОМОНТАЖ <span class="dot"></span></div>
+            <div class="marquee-item">ДИАГНОСТИКА <span class="dot"></span></div>
+            <div class="marquee-item">КУЗОВНОЙ РЕМОНТ <span class="dot"></span></div>
+            <div class="marquee-item">ПОКРАСКА <span class="dot"></span></div>
+            <div class="marquee-item">ДВИГАТЕЛЬ <span class="dot"></span></div>
+            <div class="marquee-item">ПОДВЕСКА <span class="dot"></span></div>
+            <div class="marquee-item">ЭЛЕКТРИКА <span class="dot"></span></div>
+            <div class="marquee-item">КОНДИЦИОНЕР <span class="dot"></span></div>
+            <div class="marquee-item">ШИНОМОНТАЖ <span class="dot"></span></div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="section-pad">
+        <div class="section-tag">// УСЛУГИ</div>
+        <h2 class="section-title">ПОЛНЫЙ СПЕКТР <span class="highlight">УСЛУГ</span></h2>
+        <p class="section-subtitle">От плановой диагностики до капитального ремонта — делаем всё, чтобы ваш автомобиль работал идеально.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-num">01</div>
+                <div class="service-icon">🔍</div>
+                <h3>Компьютерная диагностика</h3>
+                <p>Полная диагностика всех систем автомобиля оригинальным оборудованием. Выявляем проблемы до их появления.</p>
+                <div class="service-price">
+                    <span>от 2 000 ₽</span>
+                    <div class="service-arrow">→</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">02</div>
+                <div class="service-icon">🔧</div>
+                <h3>Ремонт двигателя</h3>
+                <p>Капитальный и текущий ремонт ДВС любой сложности. Замена ГРМ, прокладок, восстановление компрессии.</p>
+                <div class="service-price">
+                    <span>от 15 000 ₽</span>
+                    <div class="service-arrow">→</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">03</div>
+                <div class="service-icon">🛞</div>
+                <h3>Ходовая и подвеска</h3>
+                <p>Замена амортизаторов, рычагов, сайлентблоков. Регулировка развал-схождения на 3D стенде.</p>
+                <div class="service-price">
+                    <span>от 5 000 ₽</span>
+                    <div class="service-arrow">→</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">04</div>
+                <div class="service-icon">🎨</div>
+                <h3>Покраска и кузовной</h3>
+                <p>Локальная и полная покраска в камере Sikkens. Рихтовка, полировка, нанокерамика, защитные плёнки.</p>
+                <div class="service-price">
+                    <span>от 8 000 ₽</span>
+                    <div class="service-arrow">→</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">05</div>
+                <div class="service-icon">⚡</div>
+                <h3>Электрика и электроника</h3>
+                <p>Ремонт электрооборудования, установка сигнализаций, камер, мультимедиа. Работа с CAN-шиной.</p>
+                <div class="service-price">
+                    <span>от 3 000 ₽</span>
+                    <div class="service-arrow">→</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">06</div>
+                <div class="service-icon">❄️</div>
+                <h3>Кондиционер и климат</h3>
+                <p>Заправка, диагностика утечек, ремонт компрессора. Антибактериальная обработка системы.</p>
+                <div class="service-price">
+                    <span>от 3 500 ₽</span>
+                    <div class="service-arrow">→</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us (Horizontal scroll) -->
+    <section id="why" class="why-section">
+        <div class="section-pad" style="padding-bottom: 0;">
+            <div class="section-tag">// ПОЧЕМУ МЫ</div>
+            <h2 class="section-title">НАШИ <span class="highlight">ПРЕИМУЩЕСТВА</span></h2>
+        </div>
+        <div class="why-track" id="whyTrack">
+            <div class="why-card">
+                <div class="why-card-num">01</div>
+                <h3>Немецкое оборудование</h3>
+                <p>Используем только профессиональное оборудование Bosch, Snap-On и Hunter. Точная диагностика и ремонт.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">02</div>
+                <h3>Гарантия 2 года</h3>
+                <p>Даём расширенную гарантию на все виды работ и запчасти. Уверены в качестве — отвечаем за результат.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">03</div>
+                <h3>Зона ожидания</h3>
+                <p>Комфортная зона с Wi-Fi, кофе и live-трансляцией из цеха. Наблюдайте за ремонтом в реальном времени.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">04</div>
+                <h3>Фиксированные цены</h3>
+                <p>Никаких скрытых платежей. Называем точную цену до начала работ и не меняем её в процессе.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">05</div>
+                <h3>Мастера с опытом 10+ лет</h3>
+                <p>Каждый специалист сертифицирован производителями. Регулярное обучение и повышение квалификации.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section-pad">
+        <div class="section-tag">// НАШИ РАБОТЫ</div>
+        <h2 class="section-title">ПОРТФОЛИО <span class="highlight">РАБОТ</span></h2>
+        <p class="section-subtitle">Фотоотчёты реальных проектов из нашего автосервиса.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-bg g-bg-1"></div>
+                <div class="gallery-emoji">🏎️</div>
+                <div class="gallery-overlay">
+                    <h4>Полная покраска BMW M3</h4>
+                    <p>Восстановление после ДТП</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-bg g-bg-2"></div>
+                <div class="gallery-emoji">🔧</div>
+                <div class="gallery-overlay">
+                    <h4>Капремонт двигателя</h4>
+                    <p>Mercedes-Benz E-Class</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-bg g-bg-3"></div>
+                <div class="gallery-emoji">⚙️</div>
+                <div class="gallery-overlay">
+                    <h4>Замена АКПП</h4>
+                    <p>Audi A6 Quattro</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-bg g-bg-4"></div>
+                <div class="gallery-emoji">🎨</div>
+                <div class="gallery-overlay">
+                    <h4>Детейлинг</h4>
+                    <p>Полировка + нанокерамика</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-bg g-bg-5"></div>
+                <div class="gallery-emoji">🛞</div>
+                <div class="gallery-overlay">
+                    <h4>Развал-схождение 3D</h4>
+                    <p>Toyota Land Cruiser</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section-pad" style="background: var(--dark-2);">
+        <div class="section-tag">// ОТЗЫВЫ</div>
+        <h2 class="section-title">КЛИЕНТЫ <span class="highlight">О НАС</span></h2>
+        <p class="section-subtitle">Реальные отзывы наших клиентов о качестве обслуживания.</p>
+        <div class="reviews-track">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">«Привёз BMW X5 на диагностику — нашли проблему за 30 минут, которую другие не могли найти неделю. Ремонт обошёлся в 2 раза дешевле, чем у дилера. Теперь только к вам!»</p>
+                <div class="review-author">
+                    <div class="review-avatar">АК</div>
+                    <div>
+                        <div class="review-name">Алексей Кузнецов</div>
+                        <div class="review-car">BMW X5 (F15)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">«Делали полную покраску после ДТП. Качество — как с завода, вообще не отличишь. А ещё удобная зона ожидания с камерами — видно, как работают над твоей машиной.»</p>
+                <div class="review-author">
+                    <div class="review-avatar">ЕВ</div>
+                    <div>
+                        <div class="review-name">Елена Воронова</div>
+                        <div class="review-car">Mercedes C-Class</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">«Обслуживаю здесь свой Audi уже 3 года. Цены фиксированные, ничего не накручивают. Мастера реально разбираются, а не просто меняют всё подряд. Рекомендую!»</p>
+                <div class="review-author">
+                    <div class="review-avatar">ДМ</div>
+                    <div>
+                        <div class="review-name">Дмитрий Морозов</div>
+                        <div class="review-car">Audi A4 (B9)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">«Приехала с проблемой кондиционера в жару. Приняли без записи, за час всё сделали. Очень вежливый персонал и прозрачные цены. Спасибо!»</p>
+                <div class="review-author">
+                    <div class="review-avatar">ОС</div>
+                    <div>
+                        <div class="review-name">Ольга Соколова</div>
+                        <div class="review-car">Toyota Camry</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section section-pad">
+        <h2>ГОТОВЫ <span class="highlight">ЗАПИСАТЬСЯ</span>?</h2>
+        <p>Оставьте заявку — перезвоним в течение 5 минут и подберём удобное время.</p>
+        <div class="cta-buttons">
+            <a href="#contact" class="btn btn-primary magnetic">
+                <span class="btn-shine"></span>
+                Записаться онлайн →
+            </a>
+            <a href="tel:+74951234567" class="btn btn-ghost magnetic">📞 Позвонить</a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-pad">
+        <div class="section-tag">// КОНТАКТЫ</div>
+        <h2 class="section-title">СВЯЖИТЕСЬ <span class="highlight">С НАМИ</span></h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon-box">📍</div>
+                    <div>
+                        <h4>Адрес</h4>
+                        <p>Москва, ул. Автозаводская, 23к2</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon-box">📞</div>
+                    <div>
+                        <h4>Телефон</h4>
+                        <p>+7 (495) 123-45-67</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon-box">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@autopro.ru</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon-box">⏰</div>
+                    <div>
+                        <h4>Время работы</h4>
+                        <p>Пн-Сб: 8:00 — 21:00 · Вс: 9:00 — 18:00</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="tel" placeholder="Телефон" required>
+                </div>
+                <select>
+                    <option value="">Выберите услугу</option>
+                    <option>Компьютерная диагностика</option>
+                    <option>Ремонт двигателя</option>
+                    <option>Ходовая и подвеска</option>
+                    <option>Покраска и кузовной ремонт</option>
+                    <option>Электрика и электроника</option>
+                    <option>Кондиционер и климат</option>
+                    <option>Техническое обслуживание</option>
+                    <option>Другое</option>
+                </select>
+                <textarea placeholder="Опишите проблему или марку авто..."></textarea>
+                <button type="submit" class="btn btn-primary form-submit magnetic">
+                    <span class="btn-shine"></span>
+                    Отправить заявку →
+                </button>
+            </form>
+        </div>
+        <div class="map-container">
+            <div class="map-placeholder">
+                <div class="pin">📍</div>
+                <p>Москва, ул. Автозаводская, 23к2</p>
+                <p style="font-size: 0.75rem;">М. Автозаводская — 5 мин пешком</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div>
+                <div class="footer-brand-text">AUTO<span>PRO</span></div>
+                <p class="footer-desc">Профессиональный автосервис с 2009 года. Работаем со всеми марками, используем оригинальные запчасти и даём гарантию.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <ul>
+                    <li><a href="#">Диагностика</a></li>
+                    <li><a href="#">Ремонт ДВС</a></li>
+                    <li><a href="#">Ходовая</a></li>
+                    <li><a href="#">Покраска</a></li>
+                    <li><a href="#">Электрика</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Команда</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                    <li><a href="#">Блог</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                    <li><a href="mailto:info@autopro.ru">info@autopro.ru</a></li>
+                    <li><a href="#">Telegram</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 AutoPro. Все права защищены.</span>
+            <div class="footer-socials">
+                <a href="#" class="footer-social">VK</a>
+                <a href="#" class="footer-social">TG</a>
+                <a href="#" class="footer-social">YT</a>
+                <a href="#" class="footer-social">IG</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // ===== LOADER =====
+        const loaderTl = gsap.timeline({ onComplete: initPage });
+        loaderTl
+            .to('#loaderFill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
+            .to('#loaderText', { text: 'ГОТОВО', duration: 0.3 }, '-=0.3')
+            .to('#loader', { yPercent: -100, duration: 0.8, ease: 'power3.inOut', delay: 0.2 });
+
+        function initPage() {
+            document.getElementById('loader').style.display = 'none';
+            animateHero();
+            initScrollAnimations();
+            initParticles();
+        }
+
+        // ===== HERO ANIMATION =====
+        function animateHero() {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            tl
+                .from('.hero-tag', { y: 30, opacity: 0, duration: 0.8 })
+                .to('.hero h1 .line-inner', {
+                    y: 0,
+                    duration: 1,
+                    stagger: 0.15,
+                    ease: 'power4.out'
+                }, '-=0.4')
+                .from('.hero-desc', { y: 30, opacity: 0, duration: 0.8 }, '-=0.5')
+                .from('.hero-actions .btn', { y: 20, opacity: 0, duration: 0.6, stagger: 0.1 }, '-=0.4')
+                .from('#heroStats', { y: 40, opacity: 0, duration: 0.8 }, '-=0.3');
+
+            // Counter animation
+            document.querySelectorAll('.hero-stat-num').forEach(el => {
+                const target = parseInt(el.dataset.count);
+                const suffix = el.dataset.suffix || '';
+                gsap.to(el, {
+                    innerText: target,
+                    duration: 2,
+                    delay: 1.5,
+                    snap: { innerText: 1 },
+                    ease: 'power2.out',
+                    onUpdate: function() {
+                        el.textContent = Math.floor(parseFloat(el.textContent)).toLocaleString() + suffix;
+                    }
+                });
+            });
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        function initScrollAnimations() {
+            // Scroll progress bar
+            gsap.to('.scroll-progress', {
+                width: '100%',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 0.3
+                }
+            });
+
+            // Navbar scroll
+            ScrollTrigger.create({
+                start: 50,
+                onToggle: self => {
+                    document.getElementById('navbar').classList.toggle('scrolled', self.isActive);
+                }
+            });
+
+            // Section tags
+            gsap.utils.toArray('.section-tag').forEach(tag => {
+                gsap.from(tag, {
+                    x: -50,
+                    opacity: 0,
+                    duration: 0.8,
+                    scrollTrigger: { trigger: tag, start: 'top 85%' }
+                });
+            });
+
+            // Section titles
+            gsap.utils.toArray('.section-title').forEach(title => {
+                gsap.from(title, {
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: title, start: 'top 85%' }
+                });
+            });
+
+            // Section subtitles
+            gsap.utils.toArray('.section-subtitle').forEach(sub => {
+                gsap.from(sub, {
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: 0.2,
+                    scrollTrigger: { trigger: sub, start: 'top 85%' }
+                });
+            });
+
+            // Service cards
+            gsap.utils.toArray('.service-card').forEach((card, i) => {
+                gsap.from(card, {
+                    y: 60,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: card, start: 'top 90%' }
+                });
+            });
+
+            // Why cards - horizontal scroll
+            const whyTrack = document.getElementById('whyTrack');
+            const whyCards = whyTrack.querySelectorAll('.why-card');
+            const totalScroll = whyTrack.scrollWidth - window.innerWidth;
+
+            gsap.to(whyTrack, {
+                x: -totalScroll,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.why-section',
+                    start: 'top top',
+                    end: () => '+=' + totalScroll,
+                    scrub: 1,
+                    pin: true,
+                    anticipatePin: 1
+                }
+            });
+
+            // Gallery items
+            gsap.utils.toArray('.gallery-item').forEach((item, i) => {
+                gsap.from(item, {
+                    scale: 0.8,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: item, start: 'top 90%' }
+                });
+            });
+
+            // Review cards
+            gsap.utils.toArray('.review-card').forEach((card, i) => {
+                gsap.from(card, {
+                    x: 80,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.15,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: card, start: 'top 90%' }
+                });
+            });
+
+            // CTA section
+            gsap.from('.cta-section h2', {
+                scale: 0.8,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: '.cta-section', start: 'top 80%' }
+            });
+
+            // Contact
+            gsap.from('.contact-info .contact-item', {
+                x: -40,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                scrollTrigger: { trigger: '.contact-grid', start: 'top 80%' }
+            });
+
+            gsap.from('.contact-form', {
+                x: 40,
+                opacity: 0,
+                duration: 0.8,
+                scrollTrigger: { trigger: '.contact-grid', start: 'top 80%' }
+            });
+
+            // Parallax on gallery emoji
+            gsap.utils.toArray('.gallery-emoji').forEach(emoji => {
+                gsap.to(emoji, {
+                    y: -30,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: emoji,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 1
+                    }
+                });
+            });
+
+            // Map container
+            gsap.from('.map-container', {
+                y: 40,
+                opacity: 0,
+                duration: 0.8,
+                scrollTrigger: { trigger: '.map-container', start: 'top 90%' }
+            });
+        }
+
+        // ===== PARTICLES =====
+        function initParticles() {
+            const container = document.getElementById('heroParticles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'hero-particle';
+                const size = Math.random() * 4 + 1;
+                const isOrange = Math.random() > 0.5;
+                p.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    background: ${isOrange ? 'var(--orange)' : 'var(--blue)'};
+                    box-shadow: 0 0 ${size * 4}px ${isOrange ? 'rgba(255,107,0,0.3)' : 'rgba(0,168,255,0.3)'};
+                    opacity: ${Math.random() * 0.5 + 0.2};
+                `;
+                container.appendChild(p);
+
+                gsap.to(p, {
+                    x: () => (Math.random() - 0.5) * 200,
+                    y: () => (Math.random() - 0.5) * 200,
+                    duration: () => Math.random() * 10 + 10,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                    delay: Math.random() * 5
+                });
+
+                gsap.to(p, {
+                    opacity: () => Math.random() * 0.3 + 0.1,
+                    duration: () => Math.random() * 3 + 2,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut'
+                });
+            }
+        }
+
+        // ===== HAMBURGER =====
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('open');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('open');
+            });
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href');
+                if (id === '#') return;
+                const target = document.querySelector(id);
+                if (target) {
+                    gsap.to(window, {
+                        scrollTo: { y: target, offsetY: 80 },
+                        duration: 1,
+                        ease: 'power3.inOut'
+                    });
+                }
+            });
+        });
+
+        // ===== MAGNETIC BUTTONS =====
+        document.querySelectorAll('.magnetic').forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                gsap.to(this, { x: x * 0.15, y: y * 0.15, duration: 0.3 });
+            });
+
+            btn.addEventListener('mouseleave', function() {
+                gsap.to(this, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
+            });
+        });
+
+        // ===== SERVICE CARD TILT =====
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                gsap.to(this, {
+                    rotateY: x * 8,
+                    rotateX: -y * 8,
+                    transformPerspective: 800,
+                    duration: 0.3
+                });
+            });
+
+            card.addEventListener('mouseleave', function() {
+                gsap.to(this, { rotateY: 0, rotateX: 0, duration: 0.5, ease: 'power2.out' });
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.form-submit');
+            const originalHTML = btn.innerHTML;
+
+            gsap.to(btn, {
+                scale: 0.95,
+                duration: 0.1,
+                yoyo: true,
+                repeat: 1,
+                onComplete: () => {
+                    btn.innerHTML = '<span>Заявка отправлена! ✓</span>';
+                    btn.style.background = 'linear-gradient(135deg, #00cc66, #00a8ff)';
+                    btn.style.boxShadow = '0 4px 25px rgba(0, 204, 102, 0.3)';
+
+                    gsap.from(btn, { scale: 0.9, duration: 0.3, ease: 'back.out(2)' });
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '';
+                        btn.style.boxShadow = '';
+                        this.reset();
+                    }, 3000);
+                }
+            });
+        });
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--orange)';
+                }
+            });
+        });
+    </script>
+    <!-- GSAP ScrollToPlugin for smooth scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+</body>
+</html>
